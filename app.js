@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const { TOPICS } = window.MathProblems;
+  const THEORY = window.MathTheory;
   const app = document.getElementById('app');
   const LABELS = ['ა', 'ბ', 'გ', 'დ'];
 
@@ -125,13 +126,17 @@
   function renderHome() {
     document.title = 'მათემატიკა 1.1 — სავარჯიშო';
     app.innerHTML = `
-      <h1>დასკვნითი გამოცდის სავარჯიშო</h1>
+      <h1>მათემატიკა 1.1 სავარჯიშოები</h1>
       <p class="lead">ამოცანები იგივე ტიპისაა, რაც სავარჯიშო ვარიანტში, ოღონდ რიცხვები ყოველ ჯერზე იცვლება — შეგიძლიათ ივარჯიშოთ რამდენჯერაც გინდათ.</p>
       <div class="hero">
         <div><h3>სრული ვარიანტი</h3><p>16 ამოცანა — თითო თითოეული თემიდან. შედეგს ბოლოს ნახავთ.</p></div>
         <a class="btn" href="#exam" style="text-decoration:none">დაწყება</a>
       </div>
-      <h2>ვარჯიში თემების მიხედვით</h2>
+      <div class="hero" style="margin-top:12px">
+        <div><h3>თეორია</h3><p>წარმოებულებისა და ინტეგრალების ცხრილები, გაწარმოების წესები, ვექტორები, ზღვრები — ყველაფერი, რაც ამოხსნისთვის გჭირდებათ.</p></div>
+        <a class="btn secondary" href="#theory" style="text-decoration:none">გახსნა</a>
+      </div>
+      <h2>სავარჯიშოები თემების მიხედვით</h2>
       <div class="topics">${TOPICS.map((t) => `<button type="button" class="topic" data-id="${t.id}"><b>${t.id}</b><span>${esc(t.title)}</span></button>`).join('')}</div>`;
     app.querySelectorAll('.topic').forEach((b) => b.addEventListener('click', () => { location.hash = 'topic/' + b.dataset.id; }));
   }
@@ -143,7 +148,8 @@
     document.title = `${t.id}. ${t.title} — მათემატიკა 1.1`;
     let right = 0, total = 0;
     app.innerHTML = `
-      <a class="back" href="#">← ყველა თემა</a>
+      <div class="bar"><a class="back" href="#">← ყველა თემა</a>
+        <a class="back" href="#theory/${THEORY.FOR_TOPIC[t.id]}">თეორია ამ თემაზე →</a></div>
       <div class="bar"><h1>${t.id}. ${esc(t.title)}</h1><span class="stat"></span></div>
       <div id="slot"></div>
       <div class="actions"><button type="button" class="btn" id="next" hidden>შემდეგი ამოცანა →</button></div>`;
@@ -192,12 +198,35 @@
     app.querySelector('#again').addEventListener('click', () => { renderExam(); window.scrollTo(0, 0); });
   }
 
+  // ───────── თეორია ─────────
+  function renderTheory(sectionId) {
+    document.title = 'თეორია — მათემატიკა 1.1';
+    const S = THEORY.SECTIONS;
+    app.innerHTML = `
+      <a class="back" href="#">← მთავარი</a>
+      <h1>თეორია</h1>
+      <p class="lead">ფორმულები და წესები, რომლებიც საჭიროა სავარჯიშოების ამოსახსნელად.</p>
+      <nav class="toc">${S.map((s, i) => `<button type="button" data-id="${s.id}">${i + 1}. ${esc(s.title)}</button>`).join('')}</nav>
+      ${S.map((s, i) => `<section class="card theory" id="th-${s.id}"><h2>${i + 1}. ${esc(s.title)}</h2>${big(s.html)}</section>`).join('')}`;
+    tex(app);
+    const go = (id, smooth) => {
+      const el = document.getElementById('th-' + id);
+      if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    };
+    app.querySelectorAll('.toc button').forEach((b) => b.addEventListener('click', () => {
+      history.replaceState(null, '', '#theory/' + b.dataset.id);
+      go(b.dataset.id, true);
+    }));
+    if (sectionId) requestAnimationFrame(() => go(sectionId, false));
+  }
+
   function route() {
     const h = location.hash.replace(/^#\/?/, '');
+    window.scrollTo(0, 0);
     if (h === 'exam') renderExam();
     else if (h.startsWith('topic/')) renderTopic(h.slice(6));
+    else if (h === 'theory' || h.startsWith('theory/')) renderTheory(h.slice(7));
     else renderHome();
-    window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
   route();

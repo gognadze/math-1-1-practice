@@ -73,6 +73,8 @@
     return { expr, vals, value: vs.reduce((s, v) => s + v, 0) };
   }
 
+  // LENIENT=true — ფიქსირებული (PDF-ის) ამოცანებისთვის: მცდარი ვარიანტები არ გვჭირდება
+  let LENIENT = false;
   function mc(q, answer, wrongs, sol) {
     const seen = new Set([answer]);
     const ds = [];
@@ -80,7 +82,7 @@
       if (w != null && !seen.has(w)) { seen.add(w); ds.push(w); }
       if (ds.length === 3) break;
     }
-    if (ds.length < 3) throw new Error('not enough distractors');
+    if (ds.length < 3 && !LENIENT) throw new Error('not enough distractors');
     return { type: 'mc', q, choices: shuffle([answer, ...ds]), answer, sol };
   }
   // რიცხვითი პასუხიანი ტესტი: cands — ტიპური შეცდომები; დანარჩენს ავსებს მეზობელი რიცხვებით
@@ -109,14 +111,14 @@
   const rv = () => [R(-3, 6), R(-3, 6), R(-3, 6)];
   const comps = (a, b, op) => L`\{` + a.map((x, i) => x + op + pn(b[i])).join(',\ ') + L`\}`;
 
-  function t1() {
-    const kind = pick(['sum', 'diff', 'ab', 'lin', 'len', 'len']);
+  function t1(o = {}) {
+    const kind = o.kind || pick(['sum', 'diff', 'ab', 'lin', 'len', 'len']);
     if (kind === 'len') {
       const trip = pick([[1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11], [6, 6, 7, 11],
         [3, 4, 12, 13], [2, 10, 11, 15], [1, 12, 12, 17], [8, 9, 12, 17], [3, 4, 0, 5], [5, 12, 0, 13],
         [8, 15, 0, 17], [9, 12, 0, 15], [6, 8, 0, 10], [7, 24, 0, 25]]);
-      const d = trip[3];
-      const v = shuffle(trip.slice(0, 3)).map((x) => (Math.random() < 0.25 ? -x : x));
+      const v = o.v || shuffle(trip.slice(0, 3)).map((x) => (Math.random() < 0.25 ? -x : x));
+      const d = Math.round(Math.sqrt(v.reduce((s, x) => s + x * x, 0)));
       const sumAbs = v.reduce((s, x) => s + Math.abs(x), 0);
       const maxAbs = Math.max(...v.map(Math.abs));
       return mcNum(
@@ -131,7 +133,7 @@
       );
     }
     if (kind === 'ab') {
-      const A = rv(), B = rv();
+      const A = o.A || rv(), B = o.B || rv();
       const ans = add(B, A, 1, -1);
       return mc(
         L`$A(${A.join(';')})$ და $B(${B.join(';')})$. $\vec{AB}$ ვექტორის კოორდინატებია:`,
@@ -144,7 +146,7 @@
         )
       );
     }
-    const a = rv(), b = rv();
+    const a = o.a || rv(), b = o.b || rv();
     if (kind === 'sum' || kind === 'diff') {
       const plus = kind === 'sum';
       const ans = plus ? add(a, b) : add(a, b, 1, -1);
@@ -163,8 +165,8 @@
       );
     }
     // lin: α·a ± β·b
-    const al = pick([2, 3]);
-    const be = pick([1, 2, -1, -2, 3]);
+    const al = o.al ?? pick([2, 3]);
+    const be = o.be ?? pick([1, 2, -1, -2, 3]);
     const ans = add(a, b, al, be);
     const bTex = (be > 0 ? '+' : '-') + (Math.abs(be) === 1 ? '' : Math.abs(be)) + L`\vec b`;
     const A2 = a.map((x) => al * x), B2 = b.map((x) => be * x);
@@ -180,22 +182,26 @@
   }
 
   // ─────────────── II. სკალარული ნამრავლი / IV. ვექტორული ნამრავლი ───────────────
-  function angleProblem(cross) {
-    const phi = pick([30, 45, 60]);
-    let aTex, n, ans, trig, calc;
+  function angleProblem(cross, o = {}) {
+    const phi = o.phi || pick([30, 45, 60]);
+    let aTex, n = o.n, ans, trig, calc;
+    const given = n !== undefined;
     // dot: cos; cross: sin. sin30=cos60=1/2, sin45=cos45, sin60=cos30
     const half = cross ? phi === 30 : phi === 60;
     const r3 = cross ? phi === 60 : phi === 30;
     if (half) {
-      let m; do { m = R(2, 10); n = R(2, 9); } while ((m * n) % 2);
+      let m = o.m;
+      if (!given) do { m = R(2, 10); n = R(2, 9); } while ((m * n) % 2);
       aTex = String(m); ans = (m * n) / 2; trig = L`\frac{1}{2}`;
       calc = L`${m}\cdot ${n}\cdot\frac{1}{2}=\frac{${m * n}}{2}=${ans}`;
     } else if (phi === 45) {
-      const k = R(1, 5); n = R(2, 9);
+      const k = given ? o.k : R(1, 5);
+      if (!given) n = R(2, 9);
       aTex = sqrtTex(k, 2); ans = k * n; trig = L`\frac{\sqrt{2}}{2}`;
       calc = L`${aTex}\cdot ${n}\cdot\frac{\sqrt{2}}{2}=\frac{${k === 1 ? '' : k + L`\cdot `}${n}\cdot\sqrt{2}\cdot\sqrt{2}}{2}=\frac{${k * n}\cdot 2}{2}=${ans}`;
     } else if (r3) {
-      let k; do { k = R(1, 5); n = R(2, 9); } while ((k * n) % 2);
+      let k = o.k;
+      if (!given) do { k = R(1, 5); n = R(2, 9); } while ((k * n) % 2);
       aTex = sqrtTex(k, 3); ans = (3 * k * n) / 2; trig = L`\frac{\sqrt{3}}{2}`;
       calc = L`${aTex}\cdot ${n}\cdot\frac{\sqrt{3}}{2}=\frac{${k === 1 ? '' : k + L`\cdot `}${n}\cdot\sqrt{3}\cdot\sqrt{3}}{2}=\frac{${k * n}\cdot 3}{2}=\frac{${3 * k * n}}{2}=${ans}`;
     }
@@ -213,9 +219,9 @@
     );
   }
 
-  function t2() {
-    if (Math.random() < 0.45) {
-      const a = [R(-3, 5), R(-3, 5), R(-3, 5)], b = [R(-3, 5), R(-3, 5), R(-3, 5)];
+  function t2(o = {}) {
+    if (o.kind === 'comp' || (!o.kind && Math.random() < 0.45)) {
+      const a = o.a || [R(-3, 5), R(-3, 5), R(-3, 5)], b = o.b || [R(-3, 5), R(-3, 5), R(-3, 5)];
       const pr = a.map((x, i) => x * b[i]);
       const ans = pr[0] + pr[1] + pr[2];
       return num(
@@ -228,18 +234,19 @@
         )
       );
     }
-    return angleProblem(false);
+    return angleProblem(false, o);
   }
 
   // ───────────────────────── III. შერეული ნამრავლი ─────────────────────────
   const det3 = (a, b, c) =>
     a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
 
-  function t3() {
-    const vol = Math.random() < 0.35;
+  function t3(o = {}) {
+    const vol = o.vol ?? Math.random() < 0.35;
     const rc = () => (Math.random() < 0.45 ? 0 : R(1, 5));
-    let a, b, c, d;
-    do {
+    let a = o.a, b = o.b, c = o.c, d;
+    if (a) d = det3(a, b, c);
+    else do {
       a = [rc(), rc(), rc()]; b = [rc(), rc(), rc()]; c = [rc(), rc(), rc()];
       d = det3(a, b, c);
     } while (Math.abs(d) > 40 || (d === 0 && (vol || Math.random() < 0.85)));
@@ -260,15 +267,17 @@
     return num(vs + L` ვექტორების შერეული ნამრავლი $(\vec a,\vec b,\vec c)$ ტოლია:`, d, S(...steps));
   }
 
-  function t4() { return angleProblem(true); }
+  function t4(o = {}) { return angleProblem(true, o); }
 
   // ───────────────────────── V. ზღვარი (ჩასმით) ─────────────────────────
-  function t5() {
-    const kind = pick(['quad', 'quad', 'cubic', 'rat', 'rat', 'sqrt']);
+  function t5(o = {}) {
+    const kind = o.kind || pick(['quad', 'quad', 'cubic', 'rat', 'rat', 'sqrt']);
     let x0, f, ans, calc;
-    if (kind === 'quad' || kind === 'cubic') {
+    if (kind === 'quad' || kind === 'cubic' || kind === 'poly') {
       let terms;
-      if (kind === 'quad') {
+      if (o.terms) {
+        terms = o.terms; x0 = o.x0;
+      } else if (kind === 'quad') {
         terms = [[R(1, 3), 2], [R(-5, 5), 1], [R(-9, 9), 0]];
         x0 = R(-3, 4);
       } else {
@@ -280,8 +289,9 @@
       ans = s.value;
       calc = L`$${s.expr}=${s.vals}=${ans}$`;
     } else if (kind === 'rat') {
-      let p, q, r, Rv;
-      do {
+      let p = o.p, q = o.q, r = o.r, Rv;
+      if (p !== undefined) { x0 = o.x0; Rv = (p * x0 + q) / (x0 + r); }
+      else do {
         x0 = R(0, 4); r = R(1, 5); p = R(1, 8); Rv = R(1, 7);
         q = Rv * (x0 + r) - p * x0;
       } while (q === 0 || Math.abs(q) > 20);
@@ -290,7 +300,7 @@
       const N = subst([[p, 1], [q, 0]], x0), D = subst([[1, 1], [r, 0]], x0);
       calc = L`$\frac{${N.expr}}{${D.expr}}=\frac{${N.vals}}{${D.vals}}=\frac{${N.value}}{${D.value}}=${ans}$ (მნიშვნელი $${D.value}\ne 0$, ამიტომ ჩასმა დასაშვებია)`;
     } else {
-      const s = R(1, 5), k = pick([1, 2, 3]);
+      const s = o.s ?? R(1, 5), k = o.k ?? pick([1, 2, 3]);
       x0 = s * s;
       f = L`\left(\sqrt{x}+${k === 1 ? '' : k}x\right)`;
       ans = s + k * s * s;
@@ -307,11 +317,11 @@
   }
 
   // ───────────────────────── VI. 0/0 განუზღვრელობა ─────────────────────────
-  function t6() {
-    const kind = pick(['sq', 'sq', 'sq', 'sqneg', 'x0', 'gen']);
+  function t6(o = {}) {
+    const kind = o.kind || pick(['sq', 'sq', 'sq', 'sqneg', 'x0', 'gen']);
     let x0, num_, den, ans, steps;
     if (kind === 'sq' || kind === 'sqneg') {
-      const a = kind === 'sq' ? R(2, 15) : R(2, 9);
+      const a = o.a ?? (kind === 'sq' ? R(2, 15) : R(2, 9));
       const pos = kind === 'sq';
       x0 = pos ? a : -a; num_ = `x^{2}-${a * a}`; den = pos ? `x-${a}` : `x+${a}`; ans = pos ? 2 * a : -2 * a;
       const keep = pos ? `x+${a}` : `x-${a}`;
@@ -321,7 +331,7 @@
         L`ახლა ჩავსვათ $x=${x0}$: $\displaystyle\lim_{x\to ${x0}}(${keep})=${pn(x0)}${pos ? '+' : '-'}${a}=${ans}$.`,
       ];
     } else if (kind === 'x0') {
-      const k = nz(-9, 9);
+      const k = o.k ?? nz(-9, 9);
       x0 = 0; num_ = poly([[1, 'x^{2}'], [k, 'x']]); den = 'x'; ans = k;
       steps = [
         L`მრიცხველში გავიტანოთ $x$ ფრჩხილებს გარეთ: $${num_}=x(${lin(1, k)})$.`,
@@ -329,8 +339,8 @@
         L`ჩავსვათ $x=0$: $0${k < 0 ? '-' : '+'}${Math.abs(k)}=${ans}$.`,
       ];
     } else {
-      let a, b;
-      do { a = nz(-5, 6); b = nz(-6, 6); } while (a === b);
+      let a = o.a, b = o.b;
+      if (a === undefined) do { a = nz(-5, 6); b = nz(-6, 6); } while (a === b);
       x0 = a; num_ = poly([[1, 'x^{2}'], [-(a + b), 'x'], [a * b, '']]); den = lin(1, -a); ans = a - b;
       steps = [
         L`მრიცხველი ნულდება $x=${a}$-ზე, ამიტომ ის იყოფა $(${lin(1, -a)})$-ზე. ვიეტის თეორემით ფესვებია $x_1=${a}$ და $x_2=${b}$ (ჯამი $${a + b}$, ნამრავლი $${a * b}$), ანუ $${num_}=(${lin(1, -a)})(${lin(1, -b)})$.`,
@@ -352,20 +362,21 @@
     return { c, p };
   }
   // c/x^k — როგორც წევრი (ნიშნით)
-  const divT = (c, k) => (c < 0 ? ' - ' : ' + ') + L`\frac{${Math.abs(c)}}{${xp(k)}}`;
-  const divLead = (c, k) => (k === 0 ? String(c) : (c < 0 ? '-' : '') + L`\frac{${Math.abs(c)}}{${xp(k)}}`);
+  const divT = (c, k) => (c < 0 ? ' - ' : ' + ') + L`\dfrac{${Math.abs(c)}}{${xp(k)}}`;
+  const divLead = (c, k) => (k === 0 ? String(c) : (c < 0 ? '-' : '') + L`\dfrac{${Math.abs(c)}}{${xp(k)}}`);
 
-  function t7() {
+  function t7(o = {}) {
     const lim = L`\displaystyle\lim_{x\to\infty}`;
-    if (Math.random() < 0.65) {
-      const n = R(1, 4);
-      let a, b, k;
-      do { b = R(1, 6); k = nz(-4, 8); a = b * k; } while (Math.abs(a) > 12);
-      const lt1 = lowerTerm(n), lt2 = lowerTerm(n);
+    if (o.kind === 'eq' || (!o.kind && Math.random() < 0.65)) {
+      const n = o.n ?? R(1, 4);
+      let a = o.a, b = o.b, k;
+      if (a === undefined) do { b = R(1, 6); k = nz(-4, 8); a = b * k; } while (Math.abs(a) > 12);
+      k = frac(a, b);
+      const lt1 = o.lt1 || lowerTerm(n), lt2 = o.lt2 || lowerTerm(n);
       const N = poly([[a, xp(n)], [lt1.c, xp(lt1.p)]]), D = poly([[b, xp(n)], [lt2.c, xp(lt2.p)]]);
       return mc(
         L`გამოთვალეთ ზღვარი: $${lim}\frac{${N}}{${D}}=$`,
-        String(k), [String(a), '0', String(-k), '1', String(b), L`\infty`].filter((s) => s !== String(k)),
+        k, [String(a), '0', frac(-a, b), '1', String(b), L`\infty`].filter((s) => s !== k),
         S(
           L`როცა $x\to\infty$, მრიცხველიც და მნიშვნელიც უსასრულოდ იზრდება — გვაქვს $\frac{\infty}{\infty}$ განუზღვრელობა.`,
           L`მრიცხველიც და მნიშვნელიც გავყოთ $x$-ის უმაღლეს ხარისხზე, ანუ $${xp(n)}$-ზე: $\frac{${a}${divT(lt1.c, n - lt1.p)}}{${b}${divT(lt2.c, n - lt2.p)}}$.`,
@@ -374,9 +385,9 @@
         )
       );
     }
-    const n2 = R(2, 4), n1 = R(1, n2 - 1);
-    const a = nz(-9, 9), b = R(1, 6);
-    const lt1 = lowerTerm(n1), lt2 = lowerTerm(n2);
+    const n2 = o.n2 ?? R(2, 4), n1 = o.n1 ?? R(1, n2 - 1);
+    const a = o.a ?? nz(-9, 9), b = o.b ?? R(1, 6);
+    const lt1 = o.lt1 || lowerTerm(n1), lt2 = o.lt2 || lowerTerm(n2);
     const N = poly([[a, xp(n1)], [lt1.c, xp(lt1.p)]]), D = poly([[b, xp(n2)], [lt2.c, xp(lt2.p)]]);
     return mc(
       L`გამოთვალეთ ზღვარი: $${lim}\frac{${N}}{${D}}=$`,
@@ -392,21 +403,21 @@
 
   // ───────────────────────── VIII. ძირითადი წარმოებულები ─────────────────────────
   const CONST_RULE = L`მუდმივი მამრავლი გადის წარმოებულის ნიშნის გარეთ: $(k\cdot f(x))'=k\cdot f'(x)$.`;
-  function t8() {
-    const kind = pick(['pow', 'inv', 'tan', 'cot', 'ax', 'const', 'sin', 'cos', 'exp', 'ln', 'sqrt']);
-    const k = R(2, 9);
+  function t8(o = {}) {
+    const kind = o.kind || pick(['pow', 'inv', 'tan', 'cot', 'ax', 'const', 'sin', 'cos', 'exp', 'ln', 'sqrt']);
+    const k = o.k ?? R(2, 9);
     let f, ans, w, steps;
     const tab = (rule) => L`ცხრილიდან: $${rule}$.`;
     switch (kind) {
       case 'pow': {
-        const n = R(2, 9);
+        const n = o.n ?? R(2, 9);
         f = `x^{${n}}`; ans = n + xp(n - 1);
         w = [xp(n - 1), n + xp(n), L`\frac{x^{${n + 1}}}{${n + 1}}`];
         steps = [tab(L`(x^n)'=n\,x^{n-1}`), L`აქ $n=${n}$: $(x^{${n}})'=${n}\cdot x^{${n}-1}=${ans}$.`];
         break;
       }
       case 'inv': {
-        const n = R(2, 5);
+        const n = o.n ?? R(2, 5);
         f = L`\frac{1}{x^{${n}}}`; ans = L`-\frac{${n}}{x^{${n + 1}}}`;
         w = [L`-\frac{${n}}{${xp(n - 1)}}`, L`-\frac{1}{x^{${n + 1}}}`, L`\frac{${n}}{x^{${n + 1}}}`];
         steps = [
@@ -435,7 +446,7 @@
         ];
         break;
       case 'const': {
-        const c = R(2, 20);
+        const c = o.c ?? R(2, 20);
         f = String(c); ans = '0';
         w = ['1', `${c}x`, String(c)];
         steps = [L`$${c}$ მუდმივია — ის არ იცვლება $x$-ის ცვლილებისას.`, tab(L`(C)'=0`), L`$(${c})'=0$.`];
@@ -477,12 +488,12 @@
 
   // ───────────────────────── IX. ნამრავლის წარმოებული ─────────────────────────
   const PROD_RULE = L`ნამრავლის წარმოებულის ფორმულა: $(u\cdot v)'=u'\cdot v+u\cdot v'$.`;
-  function t9() {
+  function t9(o = {}) {
     const head = 'ნამრავლის გაწარმოების წესის გამოყენებით იპოვეთ წარმოებული: ';
-    const kind = pick(['gen', 'gen', 'gen', 'gen', 'lin', 'sc']);
+    const kind = o.kind || pick(['gen', 'gen', 'gen', 'gen', 'lin', 'sc']);
     if (kind === 'lin') {
-      let a, b;
-      do { a = nz(-6, 6); b = nz(-6, 6); } while (a === b || a + b === 0);
+      let a = o.a, b = o.b;
+      if (a === undefined) do { a = nz(-6, 6); b = nz(-6, 6); } while (a === b || a + b === 0);
       const ans = poly([[2, 'x'], [a + b, '']]);
       const u = lin(1, a), v = lin(1, b);
       return mc(
@@ -497,7 +508,7 @@
       );
     }
     if (kind === 'sc') {
-      const k = R(2, 4);
+      const k = o.k ?? R(2, 4);
       const ans = poly([[k, L`\cos^2 x`], [-k, L`\sin^2 x`]]);
       return mc(
         head + L`$(${k}\sin x\cos x)'=$`, ans,
@@ -510,9 +521,9 @@
         )
       );
     }
-    const isExp = Math.random() < 0.25;
-    const c = R(1, 5), n = isExp ? 0 : R(1, 4);
-    const g = isExp ? pick(['sin', 'cos']) : pick(['sin', 'cos', 'exp', 'ln']);
+    const isExp = o.isExp ?? (o.g ? false : Math.random() < 0.25);
+    const c = o.c ?? R(1, 5), n = isExp ? 0 : o.n ?? R(1, 4);
+    const g = o.g || (isExp ? pick(['sin', 'cos']) : pick(['sin', 'cos', 'exp', 'ln']));
     const G = { sin: L`\sin x`, cos: L`\cos x`, exp: 'e^{x}', ln: L`\ln x` };
     const fb = xp(n) + (isExp ? 'e^{x}' : '');
     const fpc = isExp ? c : c * n, fpb = isExp ? 'e^{x}' : xp(n - 1);
@@ -542,14 +553,14 @@
   // ───────────────────────── X. შეფარდების წარმოებული ─────────────────────────
   const sf = (n, den) => (n < 0 ? L`-\frac{${-n}}{${den}}` : L`\frac{${n}}{${den}}`);
   const QUOT_RULE = L`შეფარდების წარმოებულის ფორმულა: $\left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2}$.`;
-  function t10() {
+  function t10(o = {}) {
     const head = 'შეფარდების გაწარმოების წესის გამოყენებით იპოვეთ წარმოებული: ';
-    const kind = pick(['lin', 'lin', 'x2', 'fn', 'fn', 'fn', 'xk', 'xe']);
+    const kind = o.kind || pick(['lin', 'lin', 'x2', 'fn', 'fn', 'fn', 'xk', 'xe']);
     let f, ans, w, steps;
     const uv = (u, v, up, vp) => L`აქ $u=${u}$, $v=${v}$; წარმოებულები: $u'=${up}$, $v'=${vp}$.`;
     if (kind === 'lin') {
-      let p, q, r, D;
-      do { p = R(1, 4); q = Math.random() < 0.3 ? 0 : nz(-6, 6); r = nz(-6, 6); D = p * r - q; } while (D === 0);
+      let p = o.p, q = o.q, r = o.r, D = p * r - q;
+      if (p === undefined) do { p = R(1, 4); q = Math.random() < 0.3 ? 0 : nz(-6, 6); r = nz(-6, 6); D = p * r - q; } while (D === 0);
       const v = lin(1, r), u = lin(p, q), den = L`(${v})^2`;
       f = L`\frac{${u}}{${v}}`;
       ans = sf(D, den);
@@ -561,7 +572,7 @@
         L`პასუხი: $${ans}$.`,
       ];
     } else if (kind === 'x2') {
-      const a = nz(-5, 5);
+      const a = o.a ?? nz(-5, 5);
       const v = lin(1, a), den = L`(${v})^2`;
       f = L`\frac{x^{2}}{${v}}`;
       ans = L`\frac{${poly([[1, 'x^{2}'], [2 * a, 'x']])}}{${den}}`;
@@ -573,9 +584,9 @@
         L`პასუხი: $${ans}$.`,
       ];
     } else if (kind === 'fn') {
-      const n = pick([2, 3]);
+      const n = o.n ?? pick([2, 3]);
       const xn = `x^{${n}}`, den = `x^{${n + 1}}`, lowx = n + xp(n - 1), x2n = `x^{${2 * n}}`, xm = xp(n - 1);
-      const fk = pick(['sin', 'cos', 'exp', 'ln']);
+      const fk = o.fk || pick(['sin', 'cos', 'exp', 'ln']);
       const U = { sin: L`\sin x`, cos: L`\cos x`, exp: 'e^{x}', ln: L`\ln x` }[fk];
       const UP = { sin: L`\cos x`, cos: L`-\sin x`, exp: 'e^{x}', ln: L`\frac{1}{x}` }[fk];
       let numer, factored;
@@ -604,7 +615,7 @@
         L`შევკვეცოთ $${xm}$-ზე ($${x2n}:${xm}=${den}$): $${ans}$.`,
       ];
     } else if (kind === 'xk') {
-      const k = R(1, 9);
+      const k = o.k ?? R(1, 9);
       const v = `x^{2}+${k}`, den = L`(${v})^2`;
       f = L`\frac{x}{${v}}`; ans = L`\frac{${k}-x^{2}}{${den}}`;
       w = [L`\frac{x^{2}-${k}}{${den}}`, L`\frac{1}{2x}`, L`\frac{3x^{2}+${k}}{${den}}`];
@@ -615,7 +626,7 @@
         L`პასუხი: $${ans}$.`,
       ];
     } else {
-      const n = R(2, 4);
+      const n = o.n ?? R(2, 4);
       const d = n + xp(n - 1);
       f = L`\frac{x^{${n}}}{e^{x}}`; ans = L`\frac{${d}-x^{${n}}}{e^{x}}`;
       w = [L`\frac{${d}+x^{${n}}}{e^{x}}`, L`\frac{${d}}{e^{x}}`, L`\frac{x^{${n}}-${d}}{e^{x}}`];
@@ -630,10 +641,10 @@
 
   // ───────────────────────── XI. რთული ფუნქციის წარმოებული ─────────────────────────
   const CHAIN_RULE = L`რთული ფუნქციის წარმოებული: $\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)$ — გარე ფუნქციის წარმოებული (შიგა ფუნქცია უცვლელად რჩება) მრავლდება შიგა ფუნქციის წარმოებულზე.`;
-  function t11() {
+  function t11(o = {}) {
     const head = 'რთული ფუნქციის გაწარმოების წესის გამოყენებით იპოვეთ წარმოებული: ';
-    const kind = pick(['cos', 'sin', 'exp', 'exp', 'ln', 'pow', 'pow', 'expn']);
-    const k = R(2, 9);
+    const kind = o.kind || pick(['cos', 'sin', 'exp', 'exp', 'ln', 'pow', 'pow', 'expn']);
+    const k = o.k ?? R(2, 9);
     let f, ans, w, inner, gp, outer, mult;
     switch (kind) {
       case 'cos':
@@ -649,7 +660,8 @@
         outer = L`გარე ფუნქცია $\sin t$, $(\sin t)'=\cos t$, ანუ $\cos ${k}x$`;
         mult = L`\cos ${k}x\cdot ${k}`; break;
       case 'exp': {
-        let m; do { m = nz(-5, 9); } while (m === 1 || m === -1);
+        let m = o.m;
+        if (m === undefined) do { m = nz(-5, 9); } while (m === 1 || m === -1);
         const e = `e^{${m}x}`;
         f = e; ans = m + e;
         w = [L`${m}x\,e^{${m}x-1}`, e, (m < 0 ? '-' : '') + L`\frac{1}{${Math.abs(m)}}` + e, -m + e];
@@ -664,7 +676,7 @@
         outer = L`გარე ფუნქცია $\ln t$, $(\ln t)'=\frac{1}{t}$, ანუ $\frac{1}{${k}x}$`;
         mult = L`\frac{1}{${k}x}\cdot ${k}=\frac{${k}}{${k}x}`; break;
       case 'pow': {
-        const a = R(2, 5), b = nz(-5, 5), n = R(2, 5);
+        const a = o.a ?? R(2, 5), b = o.b ?? nz(-5, 5), n = o.n ?? R(2, 5);
         const inn = `(${lin(a, b)})`, pw = (p) => (p === 1 ? inn : `${inn}^{${p}}`);
         f = pw(n); ans = n * a + pw(n - 1);
         w = [n + pw(n - 1), n * a + pw(n), a + pw(n - 1)];
@@ -673,7 +685,7 @@
         mult = L`${n}${pw(n - 1)}\cdot ${a}`; break;
       }
       default: {
-        const n = R(2, 4);
+        const n = o.n ?? R(2, 4);
         f = `e^{x^{${n}}}`; ans = n + xp(n - 1) + `e^{x^{${n}}}`;
         w = [`x^{${n}}e^{x^{${n}}-1}`, `e^{${n}${xp(n - 1)}}`, `e^{x^{${n}}}`];
         inner = `x^{${n}}`; gp = n + xp(n - 1);
@@ -690,13 +702,14 @@
   }
 
   // ─────────────── XII. უდიდესი/უმცირესი მნიშვნელობა სეგმენტზე ───────────────
-  function t12() {
-    const kind = pick(['lin', 'lin', 'sq', 'cube', 'quad', 'exp', 'sqrt', 'inv', 'ln']);
-    const isMax = Math.random() < 0.5;
+  function t12(o = {}) {
+    const kind = o.kind || pick(['lin', 'lin', 'sq', 'cube', 'quad', 'exp', 'sqrt', 'inv', 'ln']);
+    const isMax = o.isMax ?? Math.random() < 0.5;
+    const seg = (lo, d) => { if (o.a !== undefined) { a = o.a; b = o.b; } else { a = lo; b = lo + d; } };
     const word = isMax ? 'უდიდესი' : 'უმცირესი';
     const THEORY = 'სეგმენტზე უწყვეტი ფუნქცია თავის უდიდეს და უმცირეს მნიშვნელობებს აღწევს ან სეგმენტის ბოლოებში, ან კრიტიკულ წერტილებში (სადაც $f\'(x)=0$).';
     if (kind === 'ln') {
-      const n = R(2, 4);
+      const n = o.n ?? R(2, 4);
       return mc(
         L`$f(x)=\ln x$ ფუნქციის ${word} მნიშვნელობა $[1;e^{${n}}]$ სეგმენტზე ტოლია:`,
         isMax ? String(n) : '0', [isMax ? '0' : String(n), `e^{${n}}`, '1', 'e'],
@@ -711,32 +724,33 @@
     let f, a, b, F, crit = [], dTex, mono;
     switch (kind) {
       case 'lin': {
-        const p = nz(-5, 5), q = R(-9, 9);
-        f = lin(p, q); F = (x) => p * x + q; a = R(-2, 3); b = a + R(1, 4);
+        const p = o.p ?? nz(-5, 5), q = o.q ?? R(-9, 9);
+        f = lin(p, q); F = (x) => p * x + q; seg(R(-2, 3), R(1, 4));
         dTex = String(p); mono = p > 0 ? 'ზრდადია' : 'კლებადია'; break;
       }
-      case 'sq': f = 'x^{2}'; F = (x) => x * x; a = R(-4, 3); b = a + R(1, 4); crit = [0]; dTex = '2x'; break;
-      case 'cube': f = 'x^{3}'; F = (x) => x ** 3; a = R(-3, 1); b = a + R(1, 3); dTex = L`3x^{2}\ge 0`; mono = 'ზრდადია'; break;
+      case 'sq': f = 'x^{2}'; F = (x) => x * x; seg(R(-4, 3), R(1, 4)); crit = [0]; dTex = '2x'; break;
+      case 'cube': f = 'x^{3}'; F = (x) => x ** 3; seg(R(-3, 1), R(1, 3)); dTex = L`3x^{2}\ge 0`; mono = 'ზრდადია'; break;
       case 'quad': {
-        const k = 2 * nz(-4, 4);
-        f = poly([[1, 'x^{2}'], [k, 'x']]); F = (x) => x * x + k * x; a = R(-4, 3); b = a + R(2, 4); crit = [-k / 2];
+        const k = o.k ?? 2 * nz(-4, 4);
+        f = poly([[1, 'x^{2}'], [k, 'x']]); F = (x) => x * x + k * x; seg(R(-4, 3), R(2, 4)); crit = [-k / 2];
         dTex = lin(2, k); break;
       }
       case 'exp': {
-        const c = pick([2, 3]);
-        f = `${c}^{x}`; F = (x) => c ** x; a = R(0, 2); b = a + R(1, 2);
+        const c = o.c ?? pick([2, 3]);
+        f = `${c}^{x}`; F = (x) => c ** x; seg(R(0, 2), R(1, 2));
         dTex = L`${c}^{x}\ln ${c}>0`; mono = 'ზრდადია'; break;
       }
       case 'sqrt': {
-        const m = R(0, 3), n = R(m + 1, 6);
+        const m = o.m ?? R(0, 3), n = o.n ?? R(m + 1, 6);
         f = L`\sqrt{x}`; F = (x) => Math.round(Math.sqrt(x)); a = m * m; b = n * n;
         dTex = L`\frac{1}{2\sqrt{x}}>0`; mono = 'ზრდადია'; break;
       }
       default: {
-        const k = pick([6, 8, 12, 24, 30, 36, 60]);
+        const k = o.k ?? pick([6, 8, 12, 24, 30, 36, 60]);
         const divs = [];
         for (let i = 1; i <= k; i++) if (k % i === 0 && i <= 12) divs.push(i);
-        do { a = pick(divs); b = pick(divs); } while (a >= b);
+        if (o.a !== undefined) { a = o.a; b = o.b; }
+        else do { a = pick(divs); b = pick(divs); } while (a >= b);
         f = L`\frac{${k}}{x}`; F = (x) => k / x;
         dTex = L`-\frac{${k}}{x^{2}}<0`; mono = 'კლებადია';
       }
@@ -761,16 +775,16 @@
   }
 
   // ───────────────────────── XIII. განუსაზღვრელი ინტეგრალი ─────────────────────────
-  function t13() {
-    const kind = pick(['pow', 'lin', 'cos', 'sin', 'exp', 'inv', 'sqrt', 'invn', 'const', 'quad']);
-    const k = R(2, 9);
+  function t13(o = {}) {
+    const kind = o.kind || pick(['pow', 'lin', 'cos', 'sin', 'exp', 'inv', 'sqrt', 'invn', 'const', 'quad']);
+    const k = o.k ?? R(2, 9);
     const C = ' + C';
     let f, integrand, ans, w, steps;
     const tab = (rule) => L`ცხრილიდან: $${rule}$.`;
     const KOUT = L`მუდმივი მამრავლი გადის ინტეგრალის ნიშნის გარეთ: $\int k f(x)\,dx=k\int f(x)\,dx$.`;
     switch (kind) {
       case 'pow': {
-        const n = R(2, 9);
+        const n = o.n ?? R(2, 9);
         integrand = `x^{${n}}`; f = `x^{${n}}\\,dx`; ans = L`\frac{x^{${n + 1}}}{${n + 1}}`;
         w = [n + xp(n - 1), `x^{${n + 1}}`, L`\frac{x^{${n}}}{${n}}`];
         steps = [tab(L`\int x^n\,dx=\frac{x^{n+1}}{n+1}+C`) + ' (ხარისხის მაჩვენებელი 1-ით იზრდება და ვყოფთ ახალ მაჩვენებელზე).',
@@ -778,7 +792,7 @@
         break;
       }
       case 'lin': {
-        const a = 2 * R(1, 4), b = nz(-9, 9);
+        const a = o.a ?? 2 * R(1, 4), b = o.b ?? nz(-9, 9);
         integrand = lin(a, b); f = L`(${integrand})\,dx`; ans = poly([[a / 2, 'x^{2}'], [b, 'x']]);
         w = [poly([[a, 'x^{2}'], [b, 'x']]), String(a), poly([[a / 2, 'x^{2}']])];
         steps = [
@@ -809,7 +823,7 @@
         steps = [KOUT, tab(L`\int\frac{dx}{x}=\ln|x|+C`) + L` (აქ $\int x^n dx$-ის ფორმულა არ გამოდგება, რადგან $n=-1$).`, L`$${k}\int\frac{dx}{x}=${ans}+C$.`];
         break;
       case 'sqrt': {
-        const m = R(1, 3), kk = 3 * m;
+        const m = o.m ?? R(1, 3), kk = 3 * m;
         integrand = L`${kk}\sqrt{x}`; f = L`${kk}\sqrt{x}\,dx`; ans = `${2 * m}x^{3/2}`;
         w = [`${frac(3 * kk, 2)}x^{3/2}`, L`\frac{${kk}}{2\sqrt{x}}`, `${kk}x^{3/2}`];
         steps = [
@@ -821,7 +835,7 @@
         break;
       }
       case 'invn': {
-        const n = R(2, 5);
+        const n = o.n ?? R(2, 5);
         const d = (n - 1 === 1 ? '' : n - 1) + xp(n - 1);
         integrand = L`\frac{1}{x^{${n}}}`; f = L`\frac{dx}{x^{${n}}}`; ans = L`-\frac{1}{${d}}`;
         w = [L`\frac{1}{${d}}`, L`\ln x^{${n}}`, L`-\frac{${n}}{x^{${n + 1}}}`];
@@ -838,7 +852,7 @@
         steps = [tab(L`\int k\,dx=kx+C`) + ' (მუდმივის პირველადი არის ეს მუდმივი გამრავლებული $x$-ზე).', L`$\int ${k}\,dx=${ans}+C$.`];
         break;
       default: {
-        const a = 3 * R(1, 3), b = 2 * nz(-3, 3), c = nz(-9, 9);
+        const a = o.a ?? 3 * R(1, 3), b = o.b ?? 2 * nz(-3, 3), c = o.c ?? nz(-9, 9);
         integrand = poly([[a, 'x^{2}'], [b, 'x'], [c, '']]);
         f = L`(${integrand})\,dx`;
         ans = poly([[a / 3, 'x^{3}'], [b / 2, 'x^{2}'], [c, 'x']]);
@@ -866,31 +880,32 @@
       L`$F(${hi})-F(${lo})=${rat(vb)}-${va < 0 ? '(' + rat(va) + ')' : rat(va)}=${rat(vb - va)}$.`,
     ];
   }
-  function t14() {
-    const kind = pick(['x', 'x2', 'kx', 'trig', 'lin', 'inv', 'poly', 'odd']);
+  function t14(o = {}) {
+    const kind = o.kind || pick(['x', 'x2', 'kx', 'trig', 'lin', 'inv', 'poly', 'odd']);
     let lo, hi, f, ans, cands, steps;
+    const AB = (lo0, d) => (o.a !== undefined ? [o.a, o.b] : [lo0, lo0 + d]);
     switch (kind) {
       case 'x': {
-        const a = R(0, 3), b = a + 2 * R(1, 3);
+        const [a, b] = AB(R(0, 3), 2 * R(1, 3));
         lo = a; hi = b; f = 'x'; ans = (b * b - a * a) / 2;
         cands = [b * b - a * a, b * b / 2, b - a];
         steps = nlSteps(L`\frac{x^2}{2}`, (x) => L`\frac{${pn(x)}^2}{2}`, (x) => x * x / 2, lo, hi); break;
       }
       case 'x2': {
-        const a = R(0, 2), b = a + 3;
+        const [a, b] = AB(R(0, 2), 3);
         lo = a; hi = b; f = 'x^{2}'; ans = (b ** 3 - a ** 3) / 3;
         cands = [b ** 3 - a ** 3, b * b - a * a, b ** 3 / 3];
         steps = nlSteps(L`\frac{x^3}{3}`, (x) => L`\frac{${pn(x)}^3}{3}`, (x) => x ** 3 / 3, lo, hi); break;
       }
       case 'kx': {
-        const k = 2 * R(1, 3), a = R(0, 3), b = a + R(1, 3);
+        const k = o.k ?? 2 * R(1, 3), [a, b] = AB(R(0, 3), R(1, 3));
         lo = a; hi = b; f = `${k}x`; ans = (k * (b * b - a * a)) / 2;
         cands = [k * (b * b - a * a), k * (b - a), (k * b * b) / 2];
         steps = nlSteps(L`${k}\cdot\frac{x^2}{2}=${poly([[k / 2, 'x^{2}']])}`, (x) => L`${k / 2 === 1 ? '' : k / 2 + L`\cdot `}${pn(x)}^2`, (x) => (k / 2) * x * x, lo, hi); break;
       }
       case 'trig': {
-        const k = R(2, 6);
-        const fn = pick(['sin', 'cos']), full = Math.random() < 0.5;
+        const k = o.k ?? R(2, 6);
+        const fn = o.fn || pick(['sin', 'cos']), full = o.full ?? Math.random() < 0.5;
         lo = 0; hi = full ? L`\pi` : L`\frac{\pi}{2}`;
         f = `${k}\\${fn} x`;
         const cosv = full ? -1 : 0, sinv = full ? 0 : 1;
@@ -912,7 +927,7 @@
         cands = [2 * k, k, 0, -k, -2 * k]; break;
       }
       case 'lin': {
-        const p = 2 * R(1, 3), q = R(1, 5), a = R(0, 2), b = a + R(1, 3);
+        const p = o.p ?? 2 * R(1, 3), q = o.q ?? R(1, 5), [a, b] = AB(R(0, 2), R(1, 3));
         lo = a; hi = b; f = `(${lin(p, q)})`;
         ans = (p * (b * b - a * a)) / 2 + q * (b - a);
         cands = [p * (b * b - a * a) + q * (b - a), (p * b * b) / 2 + q * b, p * (b - a) + q];
@@ -920,7 +935,7 @@
           (x) => L`${p / 2 === 1 ? '' : p / 2 + L`\cdot `}${pn(x)}^2+${q}\cdot ${pn(x)}`, (x) => (p / 2) * x * x + q * x, lo, hi); break;
       }
       case 'inv': {
-        const n = R(1, 4);
+        const n = o.n ?? R(1, 4);
         lo = 1; hi = n === 1 ? 'e' : `e^{${n}}`; f = null; ans = n;
         cands = [n + 1, n - 1, 0, 2 * n];
         steps = [
@@ -931,7 +946,7 @@
         break;
       }
       case 'poly': {
-        const a = R(1, 3), c = R(1, 5), b = R(1, 3);
+        const a = o.a ?? R(1, 3), c = o.c ?? R(1, 5), b = o.b ?? R(1, 3);
         lo = 0; hi = b; f = `(${poly([[3 * a, 'x^{2}'], [c, '']])})`;
         ans = a * b ** 3 + c * b;
         cands = [3 * a * b ** 3 + c * b, a * b ** 3, a * b ** 3 + c];
@@ -939,7 +954,7 @@
           (x) => L`${a === 1 ? '' : a + L`\cdot `}${pn(x)}^3+${c}\cdot ${pn(x)}`, (x) => a * x ** 3 + c * x, lo, hi); break;
       }
       default: {
-        const n = pick([1, 3, 5]), a = R(1, 3);
+        const n = o.n ?? pick([1, 3, 5]), a = o.a ?? R(1, 3);
         lo = -a; hi = a; f = xp(n); ans = 0;
         cands = [(2 * a ** (n + 1)) / (n + 1), a ** (n + 1), -(a ** (n + 1)), a ** (n + 1) / (n + 1)];
         steps = nlSteps(L`\frac{x^{${n + 1}}}{${n + 1}}`, (x) => L`\frac{${pn(x)}^{${n + 1}}}{${n + 1}}`, (x) => x ** (n + 1) / (n + 1), lo, hi);
@@ -954,47 +969,51 @@
   }
 
   // ───────────────────────── XV. ფიგურის ფართობი ─────────────────────────
-  function t15() {
-    const kind = pick(['kx2', 'kx2', 'kx', 'x2c', 'lin', 'cap', 'cap', 'const']);
-    const lines = (p, q) => (p === 0 && Math.random() < 0.6
+  function t15(o = {}) {
+    const kind = o.kind || pick(['kx2', 'kx2', 'kx', 'x2c', 'lin', 'cap', 'cap', 'const']);
+    const lines = (p, q) => (p === 0 && (o.single ?? Math.random() < 0.6)
       ? L`და $x=${q}$ წრფით`
       : L`და $x=${p}$, $x=${q}$ წრფეებით`);
+    const fixed = o.q !== undefined;
     let curve, fx, p, q, ans, cands, steps, txt;
     switch (kind) {
       case 'kx2': {
-        let k;
-        do { k = R(1, 3); p = R(0, 2); q = p + R(1, 4); } while ((k * (q ** 3 - p ** 3)) % 3);
+        let k = o.k;
+        if (fixed) { p = o.p; q = o.q; }
+        else do { k = R(1, 3); p = R(0, 2); q = p + R(1, 4); } while ((k * (q ** 3 - p ** 3)) % 3);
         fx = poly([[k, 'x^{2}']]);
         curve = L`$y=${fx}$ პარაბოლით`;
         ans = (k * (q ** 3 - p ** 3)) / 3; cands = [k * (q ** 3 - p ** 3), (k * (q * q - p * p)) / 2, k * q * q];
         steps = nlSteps((k === 1 ? '' : k) + L`\frac{x^3}{3}`, (x) => L`\frac{${k === 1 ? '' : k + L`\cdot `}${x}^3}{3}`, (x) => (k * x ** 3) / 3, p, q); break;
       }
       case 'kx': {
-        const k = R(1, 6); p = 0;
-        do { q = R(2, 6); } while ((k * q * q) % 2);
+        const k = o.k ?? R(1, 6); p = 0;
+        if (fixed) q = o.q;
+        else do { q = R(2, 6); } while ((k * q * q) % 2);
         fx = poly([[k, 'x']]);
         curve = L`$y=${fx}$ წრფით`;
         ans = (k * q * q) / 2; cands = [k * q * q, k * q, q * q];
         steps = nlSteps((k === 1 ? '' : k) + L`\frac{x^2}{2}`, (x) => L`\frac{${k === 1 ? '' : k + L`\cdot `}${x}^2}{2}`, (x) => (k * x * x) / 2, p, q); break;
       }
       case 'x2c': {
-        const c = R(1, 5); p = 0; q = pick([3, 3, 6]);
+        const c = o.c ?? R(1, 5); p = 0; q = o.q ?? pick([3, 3, 6]);
         fx = `x^{2}+${c}`;
         curve = L`$y=${fx}$ პარაბოლით`;
         ans = q ** 3 / 3 + c * q; cands = [q ** 3 + c * q, q ** 3 / 3, q * q + c];
         steps = nlSteps(L`\frac{x^3}{3}+${c}x`, (x) => L`\frac{${x}^3}{3}+${c}\cdot ${x}`, (x) => x ** 3 / 3 + c * x, p, q); break;
       }
       case 'lin': {
-        const m = R(1, 4), c = R(1, 5);
-        do { p = R(0, 2); q = p + R(1, 3); } while ((m * (q * q - p * p)) % 2);
+        const m = o.m ?? R(1, 4), c = o.c ?? R(1, 5);
+        if (fixed) { p = o.p; q = o.q; }
+        else do { p = R(0, 2); q = p + R(1, 3); } while ((m * (q * q - p * p)) % 2);
         fx = lin(m, c);
         curve = L`$y=${fx}$ წრფით`;
         ans = (m * (q * q - p * p)) / 2 + c * (q - p); cands = [m * (q * q - p * p) + c * (q - p), (m * q * q) / 2 + c * q, m * q + c];
         steps = nlSteps((m === 1 ? '' : m) + L`\frac{x^2}{2}+${c}x`, (x) => L`\frac{${m === 1 ? '' : m + L`\cdot `}${x}^2}{2}+${c}\cdot ${x}`, (x) => (m * x * x) / 2 + c * x, p, q); break;
       }
       case 'cap': {
-        let r, k;
-        do { r = R(1, 3); k = R(1, 6); } while ((k * r ** 3) % 3 || k * r * r > 30);
+        let r = o.r, k = o.k;
+        if (r === undefined) do { r = R(1, 3); k = R(1, 6); } while ((k * r ** 3) % 3 || k * r * r > 30);
         const c = k * r * r, kx = poly([[k, 'x^{2}']]);
         const Fr = c * r - (k * r ** 3) / 3;
         ans = (4 * k * r ** 3) / 3;
@@ -1009,7 +1028,8 @@
         ));
       }
       default: {
-        const c = R(2, 9); p = R(0, 3); q = p + R(1, 4);
+        const c = o.c ?? R(2, 9);
+        if (fixed) { p = o.p; q = o.q; } else { p = R(0, 3); q = p + R(1, 4); }
         fx = String(c);
         curve = L`$y=${c}$ წრფით`;
         ans = c * (q - p); cands = [c, q - p, c * q, c + q - p];
@@ -1042,17 +1062,18 @@
     : { c: mul ? t.c * t.j : t.c, i: t.i, j: drop ? t.j - 1 : t.j });
   const d2 = (ts, v) => ts.filter((t) => has(t, v)).map((t) => dterm(t, v));
 
-  function t16() {
+  function t16(opt = {}) {
     for (let tries = 0; tries < 100; tries++) {
       const nT = R(2, 3);
-      const terms = [], keys = new Set();
-      while (terms.length < nT) {
+      const terms = opt.terms ? opt.terms.map(([c, i, j]) => ({ c, i, j })) : [], keys = new Set();
+      while (!opt.terms && terms.length < nT) {
         const i = R(0, 4), j = R(0, 4);
         if (i + j < 1 || i + j > 6 || keys.has(i + ',' + j)) continue;
         keys.add(i + ',' + j);
         terms.push({ c: Math.random() < 0.75 ? R(1, 7) : -R(1, 7), i, j });
       }
-      const v = pick(['x', 'y']), o = v === 'x' ? 'y' : 'x';
+      const v = opt.v || pick(['x', 'y']);
+      const o = v === 'x' ? 'y' : 'x';
       if (!terms.some((t) => has(t, v))) continue;
       const ans = fmt2(comb(d2(terms, v)));
       const wrongs = [
@@ -1074,7 +1095,7 @@
           ans, shuffle(wrongs),
           S(
             L`$\frac{\partial z}{\partial ${v}}$-ის პოვნისას $${o}$ ითვლება მუდმივ რიცხვად და ვაწარმოებთ მხოლოდ $${v}$-ით (ჩვეულებრივი წესებით).`,
-            'ვაწარმოებთ თითოეულ წევრს:<br>' + per.join(';<br>') + '.',
+            'ვაწარმოებთ თითოეულ წევრს:<ul class="sub">' + per.map((x) => `<li>${x}</li>`).join('') + '</ul>',
             L`შევკრიბოთ: $\frac{\partial z}{\partial ${v}}=${ans}$.`
           )
         );
@@ -1103,6 +1124,11 @@
     ['XVI', 'კერძო წარმოებულები', t16],
   ].map(([id, title, fn]) => ({
     id, title,
+    // ფიქსირებული რიცხვებით აგება (მაგ. PDF-ის ორიგინალი ამოცანები)
+    build(o) {
+      LENIENT = true;
+      try { return fn(o); } finally { LENIENT = false; }
+    },
     generate() {
       let err;
       for (let i = 0; i < 50; i++) {
