@@ -220,9 +220,22 @@
     if (sectionId) requestAnimationFrame(() => go(sectionId, false));
   }
 
+  // GoatCounter: თითოეული „გვერდი“ (#topic/III, #theory, #exam ...) ცალკე ითვლება
+  function track(h) {
+    const path = '/' + (h.startsWith('theory') ? 'theory' : h);
+    let tries = 0;
+    const send = () => {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path, title: document.title });
+      } else if (tries++ < 20) setTimeout(send, 500);
+    };
+    send();
+  }
+
   function route() {
     const h = location.hash.replace(/^#\/?/, '');
     window.scrollTo(0, 0);
+    setTimeout(() => track(h), 0);
     if (h === 'exam') renderExam();
     else if (h.startsWith('topic/')) renderTopic(h.slice(6));
     else if (h === 'theory' || h.startsWith('theory/')) renderTheory(h.slice(7));
