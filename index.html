@@ -1,170 +1,713 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ka">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>მათემატიკა 1.1 — სავარჯიშო</title>
-<meta name="description" content="მათემატიკა 1.1 — დასკვნითი გამოცდის სავარჯიშო ამოცანები ცვალებადი რიცხვებით">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script defer src="problems.js"></script>
-<script defer src="theory.js"></script>
-<script defer src="app.js"></script>
-<!-- GoatCounter: ვიზიტორების ანონიმური სტატისტიკა (https://math11.goatcounter.com). გვერდებს app.js ითვლის. -->
-<script data-goatcounter="https://math11.goatcounter.com/count"
-        data-goatcounter-settings='{"no_onload": true}'
-        async src="https://gc.zgo.at/count.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #f6f7fb; --surface: #ffffff; --text: #1c2333; --muted: #5d6679;
-  --border: #dde1ea; --accent: #1f4e8c; --accent-soft: #e7eef9;
-  --ok: #1d7a46; --ok-soft: #e3f4ea; --bad: #b3261e; --bad-soft: #fbe9e7;
-  --sel: #2f6fd0; --shadow: 0 1px 2px rgba(20,30,60,.06), 0 2px 8px rgba(20,30,60,.05);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #11151d; --surface: #1a202b; --text: #e6e9f0; --muted: #9aa3b5;
-    --border: #2c3442; --accent: #8fb6f2; --accent-soft: #1f2b3f;
-    --ok: #6fd39b; --ok-soft: #173225; --bad: #f28b82; --bad-soft: #3a1d1b;
-    --sel: #8fb6f2; --shadow: none;
-  }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font-family: "Noto Sans Georgian", system-ui, sans-serif; font-size: 17px; line-height: 1.55;
-}
-.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
-header { background: var(--surface); border-bottom: 1px solid var(--border); }
-header .wrap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
-header a { color: var(--accent); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-header span { color: var(--muted); font-size: .95rem; }
-header .nav { margin-left: auto; display: flex; gap: 18px; }
-header .nav a { font-size: .98rem; font-weight: 600; color: var(--muted); }
-header .nav a:hover { color: var(--accent); }
-.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
-.toc button { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: .92rem; }
-.toc button:hover { border-color: var(--accent); color: var(--accent); }
-.card.theory { scroll-margin-top: 12px; }
-.card.theory h2 { margin: 0 0 12px; color: var(--accent); }
-.card.theory h3 { font-size: 1.02rem; margin: 18px 0 8px; }
-.card.theory p { margin: 8px 0; }
-.ftable { width: 100%; border-collapse: collapse; margin: 8px 0; table-layout: fixed; }
-.ftable th, .ftable td { border-top: 1px solid var(--border); padding: 9px 8px; text-align: left; vertical-align: middle; }
-.ftable th { font-weight: 600; color: var(--muted); width: 32%; font-size: .95rem; }
-.ftable td { overflow-x: auto; }
-.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 8px 0; }
-.fgrid > div { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
-.ttable { border-collapse: collapse; margin: 6px 0; }
-.ttable th, .ttable td { border: 1px solid var(--border); padding: 8px 12px; text-align: center; }
-.ttable th { background: var(--bg); }
-.scroll { overflow-x: auto; overflow-y: hidden; }
-.katex { position: relative; } /* KaTeX-ის ფარული MathML გვერდს სიგანეში არ გაზრდის */
-.figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
-.fig { margin: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
-.fig figcaption { font-size: .95rem; margin-top: 6px; overflow-x: auto; overflow-y: hidden; }
-.plot { width: 100%; height: auto; display: block; }
-.plot .area { fill: var(--accent); fill-opacity: .2; stroke: none; }
-.plot .curve { fill: none; stroke: var(--accent); stroke-width: 2.2; }
-.plot .curve2 { stroke: var(--ok); }
-.plot .ax { stroke: var(--muted); stroke-width: 1.2; }
-.plot .ax-fill { fill: var(--muted); }
-.plot .dash { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 4 3; }
-.plot .lbl { fill: var(--text); font-size: 13px; font-style: italic; font-family: "Times New Roman", serif; }
-.plot .lbl.small { font-size: 12px; }
-.plot .lbl.c2 { fill: var(--ok); }
-.formula { padding: 6px 0; }
-.note { background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; font-size: .95rem; }
-.example { border-left: 3px solid var(--ok); padding: 6px 12px; margin: 10px 0; overflow-x: auto; overflow-y: hidden; line-height: 1.9; }
-.cases { margin: 4px 0 8px; padding-left: 1.3em; }
-.cases li { margin: 4px 0; }
-@media (max-width: 560px) { .ftable th { width: auto; display: block; border-top: 1px solid var(--border); padding-bottom: 0; } .ftable td { display: block; border-top: 0; } }
-main { padding-top: 24px; padding-bottom: 48px; }
-h1 { font-size: 1.5rem; margin: 0 0 8px; }
-h2 { font-size: 1.15rem; margin: 32px 0 12px; }
-p.lead { color: var(--muted); margin: 0 0 20px; }
-button { font: inherit; color: inherit; cursor: pointer; }
-.btn {
-  background: var(--accent); color: var(--surface); border: 0; border-radius: 8px;
-  padding: 10px 18px; font-weight: 600;
-}
-.btn.secondary { background: var(--accent-soft); color: var(--accent); }
-.btn:disabled { opacity: .5; cursor: default; }
-.btn:focus-visible, .choice:focus-visible, .topic:focus-visible, input:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
-.hero {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
-  box-shadow: var(--shadow); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap;
-}
-.hero h3 { margin: 0 0 4px; font-size: 1.1rem; }
-.hero p { margin: 0; color: var(--muted); font-size: .95rem; }
-.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
-.topic {
-  text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-  padding: 12px 14px; display: flex; gap: 12px; align-items: center; box-shadow: var(--shadow);
-}
-.topic:hover { border-color: var(--accent); }
-.topic b { color: var(--accent); min-width: 2.6em; font-size: .95rem; }
-.back { color: var(--accent); text-decoration: none; font-size: .95rem; display: inline-block; margin-bottom: 12px; }
-.bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-.stat { color: var(--muted); font-size: .95rem; }
-.card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
-  margin-bottom: 14px; box-shadow: var(--shadow);
-}
-.card.ok { border-color: var(--ok); }
-.card.bad { border-color: var(--bad); }
-.qhead { display: flex; gap: 10px; }
-.qnum { color: var(--accent); font-weight: 700; min-width: 2.6em; }
-.q { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
-.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 14px; }
-.choice {
-  display: flex; align-items: center; gap: 8px; text-align: left; min-height: 48px;
-  background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 12px; overflow-x: auto;
-}
-.choice .lbl { font-weight: 700; color: var(--muted); }
-.choice:hover:not(:disabled) { border-color: var(--sel); }
-.choice.selected { border-color: var(--sel); background: var(--accent-soft); }
-.choice.correct { border-color: var(--ok); background: var(--ok-soft); }
-.choice.wrong { border-color: var(--bad); background: var(--bad-soft); }
-.choice:disabled { cursor: default; }
-.numrow { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-.numrow input {
-  font: inherit; color: var(--text); background: var(--bg); border: 1.5px solid var(--border);
-  border-radius: 8px; padding: 9px 12px; width: 180px; max-width: 100%;
-}
-.numrow input.correct { border-color: var(--ok); background: var(--ok-soft); }
-.numrow input.wrong { border-color: var(--bad); background: var(--bad-soft); }
-.feedback { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
-.feedback .verdict { font-weight: 700; margin-bottom: 6px; }
-.feedback .verdict.ok { color: var(--ok); }
-.feedback .verdict.bad { color: var(--bad); }
-.feedback .sol { color: var(--text); overflow-x: auto; overflow-y: hidden; }
-.feedback .sol-title { color: var(--muted); font-size: .9rem; }
-.steps { margin: 6px 0 0; padding-left: 1.5em; }
-.steps li { margin: 8px 0; padding-left: 4px; }
-.steps li::marker { color: var(--accent); font-weight: 700; }
-.steps ul.sub { padding-left: 1.2em; margin: 4px 0; }
-.steps ul.sub li { margin: 6px 0; }
-.steps ul.sub li::marker { font-weight: 400; }
-.hint { color: var(--bad); font-size: .9rem; margin-top: 6px; }
-.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-.score {
-  background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px;
-  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-}
-.score strong { font-size: 1.3rem; }
-footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 0 16px 32px; }
-.katex { font-size: 1.08em; }
+/* VOICE: calm exam-room clarity; encouraging, never noisy.
+   IDEA: the university exam ticket — a ruled paper card with the problem, answer boxes and a marked solution.
+   PICTURE: the live problem card itself, plus a 16-cell progress board that doubles as the topic picker.
+   COLOUR and TYPE: GTU ink-blue band, paper white, coral for mistakes, green for correct; Noto Serif Georgian titles, Noto Sans Georgian text.
+   LAYOUT: blue header band with score → progress board → problem card → solution; one column on phones. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#eef2f7,#0d1626);--paper:light-dark(#ffffff,#15233a);--ink:light-dark(#14223a,#e6edf7);--muted:light-dark(#5a6a82,#9fb0c8);
+ --blue:light-dark(#144682,#7fb1ee);--band:#123f73;--bandInk:#ffffff;--line:light-dark(#d5deea,#28405f);
+ --ok:light-dark(#1f7a4d,#5ad39a);--okBg:light-dark(#e5f4ec,#173a2b);--bad:light-dark(#c8402c,#ff8f7c);--badBg:light-dark(#fdebe7,#40221f);
+ --sel:light-dark(#e8f0fb,#1d3354)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif Georgian",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+.band{background:var(--band);color:var(--bandInk);padding:22px max(4vw,16px) 26px}
+.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(26px,4.2vw,40px)}
+.sub{opacity:.85;margin-top:6px;font-size:15px}
+.score{text-align:right;font-size:14px;opacity:.9}
+.score b{display:block;font:700 30px/1 "Noto Serif Georgian",serif;opacity:1}
+.modes{display:flex;gap:6px;margin-top:18px;background:rgba(255,255,255,.12);padding:4px;border-radius:12px;width:max-content;max-width:100%}
+.modes button{border:0;border-radius:9px;padding:9px 16px;min-height:44px;background:transparent;color:#fff;font-weight:600}
+.modes button[aria-pressed=true]{background:#fff;color:var(--band)}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:16px}
+.cell{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;border-radius:10px;padding:6px 2px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;position:relative;overflow:hidden}
+.cell .r{font-weight:700;font-size:15px;position:relative}
+.cell .p{font-size:12px;opacity:.85;position:relative}
+.cell .fill{position:absolute;left:0;bottom:0;width:100%;background:rgba(90,211,154,.45);height:0}
+.cell[aria-current=true]{background:#fff;color:var(--band);border-color:#fff}
+.cell[aria-current=true] .fill{background:rgba(31,122,77,.25)}
+.cell:disabled{cursor:default}
+main{padding:22px max(4vw,16px) 40px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 30px -18px rgba(18,63,115,.35);
+ background-image:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--line) 45%,transparent) 31px 32px);background-position:0 70px}
+.tag{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:14px}
+.tag b{color:var(--blue)}
+.stmt{font-size:clamp(17px,2.2vw,20px);line-height:1.7;margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.long{grid-template-columns:minmax(0,1fr)}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:56px;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--sel)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sel);color:var(--blue);font-weight:700;font-size:15px}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badBg)}.opt.bad .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.open{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.open input{font:inherit;font-size:18px;width:180px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.open input.ok{border-color:var(--ok);background:var(--okBg)}.open input.bad{border-color:var(--bad);background:var(--badBg)}
+.btn{border:0;border-radius:10px;min-height:48px;padding:10px 18px;font-weight:600;background:var(--band);color:#fff}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{min-height:28px;margin:16px 0 4px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:10px}
+.sol{margin-top:18px;border-top:2px dashed var(--line);padding-top:16px;line-height:1.75;font-size:16.5px}
+.sol h2{font-size:18px;color:var(--blue);margin-bottom:6px}
+.sol .ans{display:inline-block;margin-top:10px;background:var(--okBg);color:var(--ok);font-weight:700;padding:4px 12px;border-radius:8px}
+.plot{max-width:420px;margin:12px auto 0}
+.plot svg{width:100%;height:auto;display:block}
+.plot .ax{stroke:var(--muted)}.plot .tm{fill:var(--muted)}.plot .ti{fill:var(--ink)}.plot .pa{fill:var(--blue);opacity:.22}
+.plot .cg{fill:none;stroke:var(--muted);stroke-width:1.5;opacity:.6}.plot .cb{fill:none;stroke:var(--blue);stroke-width:3.2}.plot .dv{stroke:var(--muted);stroke-dasharray:4 3}.plot .pm{fill:var(--bad)}
+.plot .cap{text-align:center;color:var(--muted);font-size:15px;margin-top:2px}
+.pm-btn{min-width:56px;font-size:20px}
+.hint{flex-basis:100%;color:var(--muted);font-size:13.5px}
+.res h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:6px}
+.res .big{font:700 clamp(44px,7vw,64px)/1 "Noto Serif Georgian",serif;color:var(--blue);margin:10px 0 16px}
+.rl{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.rl li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 0}
+.rl .m{flex:none;width:22px;font-weight:700}.rl .m.ok{color:var(--ok)}.rl .m.bad{color:var(--bad)}
+.rl .n{color:var(--muted);flex:none;width:36px}
+.foot{color:var(--muted);font-size:13.5px;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
+.foot button{background:none;border:0;color:var(--muted);text-decoration:underline;padding:8px 0;min-height:44px}
+mjx-container[display=true]{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.stmt,.sol,.opt,.fb{overflow-wrap:anywhere}
+@media(max-width:600px){.open input{width:110px}.open label{flex-basis:100%}.board{grid-template-columns:repeat(4,minmax(0,1fr))}.opts{grid-template-columns:minmax(0,1fr)}.rl{grid-template-columns:minmax(0,1fr)}.score{text-align:left}.acts .btn{flex:1}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},
+ startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{window.__mjReady=true;document.dispatchEvent(new Event('mjready'))})}}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
 </head>
 <body>
-<header><div class="wrap"><a href="#">მათემატიკა 1.1</a><nav class="nav"><a href="#">სავარჯიშოები</a><a href="#theory">თეორია</a></nav></div></header>
-<main class="wrap" id="app"><p>იტვირთება…</p></main>
-<footer>ამოცანები აგებულია სავარჯიშო ვარიანტის მიხედვით — რიცხვები ყოველ ჯერზე ახლიდან გენერირდება.</footer>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>დასკვნითი გამოცდა · სავარჯიშო</h1>
+    <div class="sub">მათემატიკა 1.1 — რიცხვები ყოველ ჯერზე ახლიდან ირჩევა, რიცხვითი პასუხები მთელია</div>
+   </div>
+   <div class="score" id="score"></div>
+  </div>
+  <div class="modes" role="group" aria-label="რეჟიმი">
+   <button id="mTopic" aria-pressed="true">თემების მიხედვით</button>
+   <button id="mTest" aria-pressed="false">შერეული ტესტი (16 ამოცანა)</button>
+  </div>
+  <nav class="board" id="board" aria-label="თემები"></nav>
+ </div>
+</header>
+<main>
+ <div class="wrap">
+  <section class="card" id="card" aria-live="polite"></section>
+  <div class="foot">
+   <span>ამოცანები იქმნება დასკვნითი გამოცდის ამოცანების მიხედვით. კლავიატურა: 1–4 — პასუხის არჩევა, Enter — შემდეგი.</span>
+   <button id="reset">პროგრესის განულება</button>
+  </div>
+ </div>
+</main>
+<script>
+// ===== Генераторы задач (без DOM). Каждая задача: {type:'mc'|'open', stmt, opts, ci, ans, sol, long, plot, vk}
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nz=(a,b)=>{let v;do v=R(a,b);while(v===0);return v};
+const P=n=>n<0?`(${n})`:`${n}`;
+const xp=(n,v='x')=>n===0?'':n===1?v:`${v}^{${n}}`;
+const mono=(c,core)=>c===0?'':core===''?String(c):c===1?core:c===-1?'-'+core:c+core;
+const MF=(c,d,fn)=>mono(c,xp(d)+fn);
+function sum(ts){let s='';for(const t of ts){if(t===''||t==='0')continue;s=s===''?t:(t[0]==='-'?s+t:s+'+'+t)}return s||'0'}
+function chain(ts){let s='';for(const t of ts){s=s===''?t:(t[0]==='-'?s+t:s+'+'+t)}return s}
+const lin=(a,v='x')=>a===0?v:a>0?`${v}+${a}`:`${v}-${-a}`;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+function fcm(n,d,core){const g=gcd(n,d);n/=g;d/=g;if(d===1)return mono(n,core);return (n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`+core}
+const sfrac=(k,den)=>k<0?`-\\dfrac{${-k}}{${den}}`:`\\dfrac{${k}}{${den}}`;
+const O=(t,f)=>({t,f});
+const N=v=>({t:String(v)});
+const sin=Math.sin,cos=Math.cos,exp=Math.exp,ln=Math.log,tan=Math.tan;
+const LIM=(to,e)=>`გამოთვალეთ ზღვარი: $\\displaystyle\\lim\\limits_{x\\to${to}}${e}=$`;
+
+function MC(stmt,correct,cands,sol,o={}){
+  const seen=new Set([correct.t]);const ds=[];
+  for(const c of cands){if(!c||c.t===undefined||seen.has(c.t))continue;seen.add(c.t);ds.push(c);if(ds.length===3)break}
+  if(ds.length<3)throw new Error('few distractors');
+  const opts=shuffle([{...correct,ok:true},...ds]);
+  return {type:'mc',stmt,opts,ci:opts.findIndex(x=>x.ok),sol,long:!!o.long,plot:o.plot||null,vk:o.vk||null};
+}
+const OPEN=(stmt,ans,sol,vk)=>({type:'open',stmt,ans,sol,vk:vk||null});
+const numC=(val,list)=>list.filter(v=>Number.isInteger(v)&&v!==val).map(N);
+
+// ---------------- I. ვექტორები
+const VT=v=>`\\{${v.join(',')}\\}`;
+const VO=v=>O(VT(v));
+const vadd=(a,b,s=1)=>a.map((x,i)=>x+s*b[i]);
+const vsc=(k,a)=>a.map(x=>k*x);
+const vecR=()=>[R(-3,6),R(-3,6),R(-3,6)];
+const flip1=v=>{const w=v.slice();const i=R(0,2);w[i]=w[i]===0?2:-w[i];return w};
+const VA='\\vec a',VB='\\vec b',VC='\\vec c';
+const TRIPLES=[[3,0,4,5],[1,2,2,3],[2,3,6,7],[1,4,8,9],[4,4,7,9],[2,6,9,11],[6,6,7,11],[2,10,11,15],[9,0,12,15],[5,12,0,13],[8,0,15,17],[6,8,0,10],[3,4,12,13],[2,4,4,6],[4,4,2,6]];
+const G1=[
+ ()=>{const a=vecR(),b=vecR(),s=vadd(a,b);
+  return MC(`თუ $${VA}=${VT(a)}$ და $${VB}=${VT(b)}$, მაშინ $${VA}+${VB}$ ტოლია:`,VO(s),
+   [VO(vadd(a,b,-1)),VO(vadd(b,a,-1)),VO(flip1(s)),VO(a.map((x,i)=>x*b[i])),VO(flip1(flip1(s)))],
+   `ვექტორების შეკრებისას იკრიბება ერთსახელა კოორდინატები: $${VA}+${VB}=\\{${a.map((x,i)=>`${x}+${P(b[i])}`).join(',\\ ')}\\}=${VT(s)}$.`)},
+ ()=>{const a=vecR(),b=vecR(),s=vadd(a,b,-1);
+  return MC(`თუ $${VA}=${VT(a)}$ და $${VB}=${VT(b)}$, მაშინ $${VA}-${VB}$ ტოლია:`,VO(s),
+   [VO(vadd(b,a,-1)),VO(vadd(a,b)),VO(flip1(s)),VO(flip1(flip1(s)))],
+   `ვექტორების გამოკლებისას აკლდება ერთსახელა კოორდინატები: $${VA}-${VB}=\\{${a.map((x,i)=>`${x}-${P(b[i])}`).join(',\\ ')}\\}=${VT(s)}$.`)},
+ ()=>{const A=vecR(),B=vecR(),d=vadd(B,A,-1);if(d.every(x=>x===0))throw 0;
+  return MC(`$A(${A.join(';')})$ და $B(${B.join(';')})$. $\\vec{AB}$ ვექტორის კოორდინატებია:`,VO(d),
+   [VO(vadd(A,B,-1)),VO(vadd(A,B)),VO(flip1(d)),VO(flip1(flip1(d)))],
+   `ბოლო წერტილის კოორდინატებს ვაკლებთ საწყისი წერტილის კოორდინატებს: $\\vec{AB}=\\{${B.map((x,i)=>`${x}-${P(A[i])}`).join(',\\ ')}\\}=${VT(d)}$.`)},
+ ()=>{const a=vecR(),b=vecR(),k=R(2,3),ka=vsc(k,a),s=vadd(ka,b);
+  return MC(`თუ $${VA}=${VT(a)}$ და $${VB}=${VT(b)}$, მაშინ $${k}${VA}+${VB}$ ტოლია:`,VO(s),
+   [VO(vadd(a,b)),VO(vsc(k,vadd(a,b))),VO(vadd(ka,b,-1)),VO(flip1(s))],
+   `$${k}${VA}=${VT(ka)}$, ამიტომ $${k}${VA}+${VB}=\\{${ka.map((x,i)=>`${x}+${P(b[i])}`).join(',\\ ')}\\}=${VT(s)}$.`)},
+ ()=>{const a=vecR(),b=vecR(),k=R(2,3),m=R(2,3),ka=vsc(k,a),mb=vsc(m,b),s=vadd(ka,mb,-1);
+  return MC(`თუ $${VA}=${VT(a)}$ და $${VB}=${VT(b)}$, მაშინ $${k}${VA}-${m}${VB}$ ტოლია:`,VO(s),
+   [VO(vadd(ka,mb)),VO(vadd(a,b,-1)),VO(flip1(s)),VO(vadd(mb,ka,-1))],
+   `$${k}${VA}=${VT(ka)}$, $${m}${VB}=${VT(mb)}$, ამიტომ $${k}${VA}-${m}${VB}=\\{${ka.map((x,i)=>`${x}-${P(mb[i])}`).join(',\\ ')}\\}=${VT(s)}$.`)},
+ ()=>{const t=pick(TRIPLES),n=t[3];const v=shuffle(t.slice(0,3)).map(x=>x&&Math.random()<.3?-x:x);
+  return MC(`$${VA}=${VT(v)}$ ვექტორის სიგრძე $|${VA}|$ ტოლია:`,N(n),
+   numC(n,[v.reduce((s,x)=>s+Math.abs(x),0),n*n,n+R(1,3),n-1]),
+   `$|${VA}|=\\sqrt{x^2+y^2+z^2}=\\sqrt{${v.map(x=>P(x)+'^2').join('+')}}=\\sqrt{${n*n}}=${n}$.`,{vk:{num:()=>Math.hypot(...v),val:n}})},
+];
+
+// ---------------- II, IV. სკალარული / ვექტორული ნამრავლი
+function magProb(dot){
+  const phi=pick([30,45,60]);const tk=dot?{30:'s3',45:'s2',60:'h'}[phi]:{30:'h',45:'s2',60:'s3'}[phi];
+  let sa,sb,na,nb,ans,trig;
+  if(tk==='h'){let a,b;do{a=R(1,10);b=R(1,10)}while((a*b)%2);sa=''+a;sb=''+b;na=a;nb=b;ans=a*b/2;trig='\\dfrac12'}
+  else if(tk==='s2'){const k=R(1,5),m=R(1,9);sa=k===1?'\\sqrt2':k+'\\sqrt2';sb=''+m;na=k*Math.SQRT2;nb=m;ans=k*m;trig='\\dfrac{\\sqrt2}{2}'}
+  else{let k,m;do{k=R(1,5);m=R(1,8)}while((k*m)%2);sa=k===1?'\\sqrt3':k+'\\sqrt3';sb=''+m;na=k*Math.sqrt(3);nb=m;ans=3*k*m/2;trig='\\dfrac{\\sqrt3}{2}'}
+  const head=`$|${VA}|=${sa}$, $|${VB}|=${sb}$, ხოლო $${VA}$ და $${VB}$ ვექტორებს შორის კუთხე $\\varphi=${phi}^\\circ$. `;
+  const tr=dot?'\\cos':'\\sin';
+  const vk={num:()=>na*nb*(dot?Math.cos:Math.sin)(phi*Math.PI/180),val:ans};
+  if(dot)return OPEN(head+`$${VA}\\cdot${VB}=$`,ans,`$${VA}\\cdot${VB}=|${VA}|\\,|${VB}|\\cos\\varphi=${sa}\\cdot${sb}\\cdot\\cos${phi}^\\circ=${sa}\\cdot${sb}\\cdot${trig}=${ans}$.`,vk);
+  return OPEN(head+`$|${VA}\\times${VB}|=$`,ans,`$|${VA}\\times${VB}|=|${VA}|\\,|${VB}|\\sin\\varphi=${sa}\\cdot${sb}\\cdot\\sin${phi}^\\circ=${sa}\\cdot${sb}\\cdot${trig}=${ans}$.`,vk);
+}
+const G2=[
+ ()=>{const a=[R(-3,5),R(-3,5),R(-3,5)],b=[R(-3,5),R(-3,5),R(-3,5)];const pr=a.map((x,i)=>x*b[i]);const v=pr.reduce((s,x)=>s+x,0);
+  return OPEN(`$${VA}=${VT(a)}$ და $${VB}=${VT(b)}$ ვექტორების სკალარული ნამრავლი $${VA}\\cdot${VB}$ ტოლია:`,v,
+   `სკალარული ნამრავლი ერთსახელა კოორდინატების ნამრავლთა ჯამია: $${VA}\\cdot${VB}=${a.map((x,i)=>`${P(x)}\\cdot${P(b[i])}`).join('+')}=${chain(pr.map(String))}=${v}$.`,
+   {num:()=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],val:v})},
+ ()=>magProb(true),
+];
+
+// ---------------- III. შერეული ნამრავლი
+const det3=(a,b,c)=>a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]);
+function G3(){
+  const kind=pick(['full','short','vol','vol','zero']);
+  const row=()=>[0,1,2].map(()=>Math.random()<.35?0:R(-2,5));
+  let a,b,c,d,k=0;
+  if(kind==='zero'){do a=row();while(a.filter(x=>x).length<2);k=R(2,3);b=vsc(k,a);c=row();d=0}
+  else{let n=0;do{a=row();b=row();c=row();d=det3(a,b,c);if(++n>500)throw 0}while(d===0||Math.abs(d)>60)}
+  const M=`\\begin{vmatrix}${a.join('&')}\\\\${b.join('&')}\\\\${c.join('&')}\\end{vmatrix}`;
+  const m1=b[1]*c[2]-b[2]*c[1],m2=b[0]*c[2]-b[2]*c[0],m3=b[0]*c[1]-b[1]*c[0];
+  const exp1=`${P(a[0])}\\cdot(${P(b[1])}\\cdot${P(c[2])}-${P(b[2])}\\cdot${P(c[1])})-${P(a[1])}\\cdot(${P(b[0])}\\cdot${P(c[2])}-${P(b[2])}\\cdot${P(c[0])})+${P(a[2])}\\cdot(${P(b[0])}\\cdot${P(c[1])}-${P(b[1])}\\cdot${P(c[0])})`;
+  const exp2=`${P(a[0])}\\cdot${P(m1)}-${P(a[1])}\\cdot${P(m2)}+${P(a[2])}\\cdot${P(m3)}`;
+  const vs=`$${VA}=${VT(a)}$, $${VB}=${VT(b)}$, $${VC}=${VT(c)}$`;
+  let stmt,sol,ans;
+  const pre='შერეული ნამრავლი კოორდინატებისგან შედგენილი დეტერმინანტია (ვშლით პირველი სტრიქონით): ';
+  if(kind==='vol'){stmt=`${vs} ვექტორებზე აგებული პარალელეპიპედის მოცულობა ტოლია:`;ans=Math.abs(d);
+    sol=`$V=|(${VA},${VB},${VC})|$. `+pre+`\\[(${VA},${VB},${VC})=${M}=${exp1}=${exp2}=${d}.\\] მაშასადამე, $V=${d<0?`|${d}|=`:''}${ans}$.`}
+  else if(kind==='zero'){stmt=`${vs} ვექტორების შერეული ნამრავლი ტოლია:`;ans=0;
+    sol=`$${VB}=${k}${VA}$, ე.ი. დეტერმინანტის ორი სტრიქონი პროპორციულია, ამიტომ \\[(${VA},${VB},${VC})=${M}=0.\\]`}
+  else{stmt=`${vs} ვექტორების შერეული ნამრავლი ${kind==='full'?`$(${VA},${VB},${VC})$ `:''}ტოლია:`;ans=d;
+    sol=pre+`\\[(${VA},${VB},${VC})=${M}=${exp1}=${exp2}=${d}.\\]`}
+  return OPEN(stmt,ans,sol,{num:()=>kind==='vol'?Math.abs(det3(a,b,c)):det3(a,b,c),val:ans});
+}
+
+// ---------------- V. ზღვარი ჩასმით
+const G5=[
+ ()=>{const p=R(1,3),q=R(-5,5),r=R(-6,9),x0=R(-3,4);const v=p*x0*x0+q*x0+r;
+  const e=sum([mono(p,'x^2'),mono(q,'x'),r?''+r:'']);
+  const sub=chain([p===1?`${P(x0)}^2`:`${p}\\cdot${P(x0)}^2`,...(q?[`${q}\\cdot${P(x0)}`]:[]),...(r?[''+r]:[])]);
+  const vals=chain([''+p*x0*x0,...(q?[''+q*x0]:[]),...(r?[''+r]:[])]);
+  return OPEN(LIM(x0,`\\bigl(${e}\\bigr)`),v,`მრავალწევრის ზღვარი უდრის მის მნიშვნელობას წერტილში: $\\lim\\limits_{x\\to${x0}}(${e})=${sub}=${vals}=${v}$.`,{num:()=>{const x=x0+1e-9;return p*x*x+q*x+r},val:v})},
+ ()=>{const x0=R(-2,4);let c;do c=nz(-3,6);while(x0+c===0);const dd=x0+c,r=nz(-3,6),a=R(1,6),bb=r*dd-a*x0;if(Math.abs(bb)>30)throw 0;
+  const num=sum([mono(a,'x'),bb?''+bb:'']);
+  return OPEN(LIM(x0,`\\frac{${num}}{${lin(c)}}`),r,
+   `მნიშვნელი $x=${x0}$-ში ნული არ არის, ამიტომ ვსვამთ $x=${x0}$: $\\dfrac{${chain([`${a}\\cdot${P(x0)}`,...(bb?[''+bb]:[])])}}{${chain([P(x0),''+c])}}=\\dfrac{${a*x0+bb}}{${dd}}=${r}$.`,
+   {num:()=>{const x=x0+1e-9;return (a*x+bb)/(x+c)},val:r})},
+ ()=>{const x0=R(-2,2),q=R(-4,5),r=R(-3,20);const v=x0**3+q*x0+r;const e=sum(['x^3',mono(q,'x'),r?''+r:'']);
+  return OPEN(LIM(x0,`\\bigl(${e}\\bigr)`),v,`ვსვამთ $x=${x0}$: $${chain([`${P(x0)}^3`,...(q?[`${q}\\cdot${P(x0)}`]:[]),...(r?[''+r]:[])])}=${chain([''+x0**3,...(q?[''+q*x0]:[]),...(r?[''+r]:[])])}=${v}$.`,
+   {num:()=>{const x=x0+1e-9;return x**3+q*x+r},val:v})},
+ ()=>{const m=R(1,5),c=R(1,4),x0=m*m,v=c*m+x0;const cs=c===1?'':c;
+  return OPEN(LIM(x0,`\\bigl(${cs}\\sqrt{x}+x\\bigr)`),v,`ვსვამთ $x=${x0}$: $${c===1?'':c+'\\cdot'}\\sqrt{${x0}}+${x0}=${c*m}+${x0}=${v}$.`,
+   {num:()=>c*Math.sqrt(x0)+x0,val:v})},
+];
+
+// ---------------- VI. 0/0
+const G6=[
+ ()=>{const a=R(1,12),a2=a*a;return OPEN(LIM(a,`\\frac{x^2-${a2}}{x-${a}}`),2*a,
+   `$\\left[\\dfrac00\\right]$ სახის განუზღვრელობაა. $\\dfrac{x^2-${a2}}{x-${a}}=\\dfrac{(x-${a})(x+${a})}{x-${a}}=x+${a}$, ამიტომ $\\lim\\limits_{x\\to${a}}(x+${a})=${2*a}$.`,
+   {num:()=>{const x=a+1e-7;return (x*x-a2)/(x-a)},val:2*a})},
+ ()=>{const a=R(1,10),a2=a*a;return OPEN(LIM(-a,`\\frac{x^2-${a2}}{x+${a}}`),-2*a,
+   `$\\left[\\dfrac00\\right]$ სახის განუზღვრელობაა. $\\dfrac{x^2-${a2}}{x+${a}}=\\dfrac{(x-${a})(x+${a})}{x+${a}}=x-${a}$, ამიტომ $\\lim\\limits_{x\\to-${a}}(x-${a})=${-2*a}$.`,
+   {num:()=>{const x=-a+1e-7;return (x*x-a2)/(x+a)},val:-2*a})},
+ ()=>{const k=nz(-9,12);return OPEN(LIM(0,`\\frac{${sum(['x^2',mono(k,'x')])}}{x}`),k,
+   `$\\left[\\dfrac00\\right]$ სახის განუზღვრელობაა. $\\dfrac{${sum(['x^2',mono(k,'x')])}}{x}=\\dfrac{x(${lin(k)})}{x}=${lin(k)}$, ამიტომ $\\lim\\limits_{x\\to0}(${lin(k)})=${k}$.`,
+   {num:()=>{const x=1e-7;return (x*x+k*x)/x},val:k})},
+];
+
+// ---------------- VII. ზღვარი უსასრულობაში
+const divT=(c,k)=>c===0?'':c<0?`-\\frac{${-c}}{${xp(k)}}`:`\\frac{${c}}{${xp(k)}}`;
+function G7(){
+  const n=R(1,4);
+  if(Math.random()<.22){const k=R(0,n-1),a=nz(-5,7),c1=k>0?R(-6,6):0,q=R(1,4),c2=nz(-6,6);
+    const num=sum([mono(a,xp(k)),c1?''+c1:'']),den=sum([mono(q,xp(n)),''+c2]);
+    const nd=sum([divT(a,n-k),divT(c1,n)]),dd=sum([''+q,divT(c2,n)]);
+    return MC(LIM('\\infty',`\\frac{${num}}{${den}}`),N(0),[N(a),N(q),N(1),N(c2),N(-1),N(a+1)],
+      `ვყოფთ $${xp(n)}$-ზე: $\\lim\\limits_{x\\to\\infty}\\dfrac{${nd}}{${dd}}=\\dfrac{0}{${q}}=0$ (მრიცხველის ხარისხი ნაკლებია მნიშვნელის ხარისხზე).`,
+      {vk:{num:()=>{const x=1e7;return (a*x**k+c1)/(q*x**n+c2)},val:0,tol:1e-4}})}
+  const q=R(1,5),r=nz(-5,9),p=r*q,m1=R(0,n-1),c1=nz(-7,7),m2=R(0,n-1),c2=nz(-7,7);
+  const num=sum([mono(p,xp(n)),mono(c1,xp(m1))]),den=sum([mono(q,xp(n)),mono(c2,xp(m2))]);
+  const nd=sum([''+p,divT(c1,n-m1)]),dd=sum([''+q,divT(c2,n-m2)]);
+  return MC(LIM('\\infty',`\\frac{${num}}{${den}}`),N(r),[N(p),N(q),N(0),N(1),N(-r),N(c1),N(r+1)],
+    `მრიცხველსა და მნიშვნელს ვყოფთ $${xp(n)}$-ზე: $\\lim\\limits_{x\\to\\infty}\\dfrac{${nd}}{${dd}}=${q===1?'':`\\dfrac{${p}}{${q}}=`}${r}$.`,
+    {vk:{num:()=>{const x=1e6;return (p*x**n+c1*x**m1)/(q*x**n+c2*x**m2)},val:r,tol:1e-4}});
+}
+
+// ---------------- VIII. წარმოებულების ცხრილი
+const DR=e=>`გააწარმოეთ: $${e}'=$`;
+const cfs=(c,f,fp,core,res)=>c===1?`ცხრილის ფორმულა: $(${core})'=${res}$.`:`მუდმივი მამრავლი გადის წარმოებულის ნიშნის გარეთ, $(cf)'=cf'$: $(${mono(c,core)})'=${c}\\cdot(${core})'=${fp}$.`;
+const G8=[
+ ()=>{const n=R(2,12);return MC(DR(`(x^{${n}})`),O(mono(n,xp(n-1)),x=>n*x**(n-1)),
+   [O(xp(n-1),x=>x**(n-1)),O(mono(n,xp(n)),x=>n*x**n),O(`\\dfrac{x^{${n+1}}}{${n+1}}`,x=>x**(n+1)/(n+1))],
+   `ცხრილის ფორმულა $(x^n)'=nx^{n-1}$: $(x^{${n}})'=${mono(n,xp(n-1))}$.`,{vk:{d:x=>x**n}})},
+ ()=>{const n=R(1,5),disp=n===1?'\\dfrac1x':`\\dfrac{1}{x^{${n}}}`;
+  return MC(DR(`\\Bigl(${disp}\\Bigr)`),O(`-\\dfrac{${n}}{x^{${n+1}}}`,x=>-n*x**(-n-1)),
+   [O(`\\dfrac{${n}}{x^{${n+1}}}`,x=>n*x**(-n-1)),n===1?O('-\\dfrac1x',x=>-1/x):O(`-\\dfrac{1}{x^{${n+1}}}`,x=>-(x**(-n-1))),O('\\ln x',x=>ln(x)),O(`-\\dfrac{${n}}{${mono(1,xp(n-1))||'1'}}`,x=>-n/x**(n-1))],
+   `$${disp}=x^{-${n}}$, ამიტომ $(x^{-${n}})'=-${n}\\cdot x^{-${n+1}}=-\\dfrac{${n}}{x^{${n+1}}}$.`,{vk:{d:x=>x**(-n)}})},
+ ()=>{const c=R(1,9),r=`\\dfrac{${c}}{\\cos^2x}`;
+  return MC(DR(`(${mono(c,'\\tan x')})`),O(r,x=>c/cos(x)**2),
+   [O(`-\\dfrac{${c}}{\\cos^2x}`,x=>-c/cos(x)**2),O(`-\\dfrac{${c}}{\\sin^2x}`,x=>-c/sin(x)**2),O(mono(c,'\\cot x'),x=>c/tan(x)),c>1?O('\\dfrac{1}{\\cos^2x}',x=>1/cos(x)**2):null,O(mono(c,'\\sin x'),x=>c*sin(x))],
+   c===1?'ცხრილის ფორმულა: $(\\tan x)\'=\\dfrac{1}{\\cos^2x}$.':`მუდმივი მამრავლი გადის წარმოებულის ნიშნის გარეთ, $(cf)'=cf'$, და $(\\tan x)'=\\dfrac{1}{\\cos^2x}$: $(${c}\\tan x)'=${c}\\cdot\\dfrac{1}{\\cos^2x}=${r}$.`,{vk:{d:x=>c*tan(x)}})},
+ ()=>{const a=R(2,10);return MC(DR(`(${a}^x)`),O(`${a}^x\\ln${a}`,x=>a**x*ln(a)),
+   [O(`${a}^x`,x=>a**x),O(`x\\,${a}^{x-1}`,x=>x*a**(x-1)),O(`\\dfrac{${a}^x}{\\ln${a}}`,x=>a**x/ln(a))],
+   `ცხრილის ფორმულა $(a^x)'=a^x\\ln a$: $(${a}^x)'=${a}^x\\ln${a}$.`,{vk:{d:x=>a**x}})},
+ ()=>{const k=R(2,25);return MC(DR(`(${k})`),O('0',x=>0),[O(''+k,x=>k),O('1',x=>1),O(`${k}x`,x=>k*x)],
+   `მუდმივის წარმოებული ნულია: $(c)'=0$, ამიტომ $(${k})'=0$.`,{vk:{d:x=>k}})},
+ ()=>{const c=R(1,9);return MC(DR(`(${mono(c,'\\sin x')})`),O(mono(c,'\\cos x'),x=>c*cos(x)),
+   [O(mono(-c,'\\cos x'),x=>-c*cos(x)),O(mono(c,'\\sin x'),x=>c*sin(x)),O(mono(-c,'\\sin x'),x=>-c*sin(x))],
+   c===1?'ცხრილის ფორმულა: $(\\sin x)\'=\\cos x$.':`$(cf)'=cf'$ და $(\\sin x)'=\\cos x$: $(${c}\\sin x)'=${c}\\cos x$.`,{vk:{d:x=>c*sin(x)}})},
+ ()=>{const c=R(1,9);return MC(DR(`(${mono(c,'e^x')})`),O(mono(c,'e^x'),x=>c*exp(x)),
+   [c>1?O('e^x',x=>exp(x)):null,O(mono(c,'xe^{x-1}'),x=>c*x*exp(x-1)),O(mono(c,'xe^x'),x=>c*x*exp(x)),O(''+c,x=>c),O(mono(c,'\\ln x'),x=>c*ln(x))],
+   c===1?'ცხრილის ფორმულა: $(e^x)\'=e^x$.':`$(cf)'=cf'$ და $(e^x)'=e^x$: $(${c}e^x)'=${c}e^x$.`,{vk:{d:x=>c*exp(x)}})},
+ ()=>{const c=R(1,9),r=c===1?'\\dfrac1x':`\\dfrac{${c}}{x}`;
+  return MC(DR(`(${mono(c,'\\ln x')})`),O(r,x=>c/x),
+   [c>1?O(`\\dfrac{1}{${c}x}`,x=>1/(c*x)):null,O(mono(c,'x'),x=>c*x),O(`\\dfrac{${c}}{\\ln x}`,x=>c/ln(x)),O(mono(c,'e^x'),x=>c*exp(x))],
+   c===1?'ცხრილის ფორმულა: $(\\ln x)\'=\\dfrac1x$.':`$(cf)'=cf'$ და $(\\ln x)'=\\dfrac1x$: $(${c}\\ln x)'=${c}\\cdot\\dfrac1x=${r}$.`,{vk:{d:x=>c*ln(x)}})},
+ ()=>{const c=R(1,9);return MC(DR(`(${mono(c,'\\cos x')})`),O(mono(-c,'\\sin x'),x=>-c*sin(x)),
+   [O(mono(c,'\\sin x'),x=>c*sin(x)),O(mono(c,'\\cos x'),x=>c*cos(x)),O(mono(-c,'\\cos x'),x=>-c*cos(x))],
+   c===1?'ცხრილის ფორმულა: $(\\cos x)\'=-\\sin x$.':`$(cf)'=cf'$ და $(\\cos x)'=-\\sin x$: $(${c}\\cos x)'=-${c}\\sin x$.`,{vk:{d:x=>c*cos(x)}})},
+];
+
+// ---------------- IX. ნამრავლის წესი
+const PR=e=>`ნამრავლის გაწარმოების წესის გამოყენებით იპოვეთ წარმოებული: $${e}'=$`;
+const UV="ნამრავლის წესი $(uv)'=u'v+uv'$";
+const G9=[
+ ()=>{const c=R(1,4),n=R(1,4),cn=c*n;
+  const f=x=>c*x**n*sin(x),cor=sum([MF(cn,n-1,'\\sin x'),MF(c,n,'\\cos x')]);
+  return MC(PR(`(${MF(c,n,'\\sin x')})`),O(cor,x=>cn*x**(n-1)*sin(x)+c*x**n*cos(x)),
+   [O(sum([MF(cn,n-1,'\\sin x'),MF(-c,n,'\\cos x')]),x=>cn*x**(n-1)*sin(x)-c*x**n*cos(x)),O(MF(cn,n-1,'\\cos x'),x=>cn*x**(n-1)*cos(x)),O(MF(c,n,'\\cos x'),x=>c*x**n*cos(x))],
+   `${UV}, სადაც $u=${mono(c,xp(n))}$, $v=\\sin x$: $(${MF(c,n,'\\sin x')})'=${mono(cn,xp(n-1))}\\cdot\\sin x+${mono(c,xp(n))}\\cdot\\cos x=${cor}$.`,{vk:{d:f}})},
+ ()=>{const c=R(1,4),n=R(1,5),cn=c*n,cor=sum([MF(cn,n-1,'e^x'),MF(c,n,'e^x')]);
+  return MC(PR(`(${MF(c,n,'e^x')})`),O(cor,x=>(cn*x**(n-1)+c*x**n)*exp(x)),
+   [O(sum([MF(cn,n-1,'e^x'),MF(-c,n,'e^x')]),x=>(cn*x**(n-1)-c*x**n)*exp(x)),O(MF(cn,n-1,'e^x'),x=>cn*x**(n-1)*exp(x)),O(MF(c,n,'e^x'),x=>c*x**n*exp(x))],
+   `${UV}, სადაც $u=${mono(c,xp(n))}$, $v=e^x$: $(${MF(c,n,'e^x')})'=${mono(cn,xp(n-1))}\\cdot e^x+${mono(c,xp(n))}\\cdot e^x=${cor}$.`,{vk:{d:x=>c*x**n*exp(x)}})},
+ ()=>{const c=R(1,4),n=R(1,4),cn=c*n,cor=sum([MF(cn,n-1,'\\cos x'),MF(-c,n,'\\sin x')]);
+  return MC(PR(`(${MF(c,n,'\\cos x')})`),O(cor,x=>cn*x**(n-1)*cos(x)-c*x**n*sin(x)),
+   [O(sum([MF(cn,n-1,'\\cos x'),MF(c,n,'\\sin x')]),x=>cn*x**(n-1)*cos(x)+c*x**n*sin(x)),O(MF(-cn,n-1,'\\sin x'),x=>-cn*x**(n-1)*sin(x)),O(MF(-c,n,'\\sin x'),x=>-c*x**n*sin(x))],
+   `${UV}, სადაც $u=${mono(c,xp(n))}$, $v=\\cos x$: $(${MF(c,n,'\\cos x')})'=${mono(cn,xp(n-1))}\\cdot\\cos x+${mono(c,xp(n))}\\cdot(-\\sin x)=${cor}$.`,{vk:{d:x=>c*x**n*cos(x)}})},
+ ()=>{const c=R(1,3),n=R(1,4),cn=c*n,cor=sum([MF(cn,n-1,'\\ln x'),mono(c,xp(n-1))]);
+  return MC(PR(`(${MF(c,n,'\\ln x')})`),O(cor,x=>cn*x**(n-1)*ln(x)+c*x**(n-1)),
+   [O(mono(cn,xp(n-1)),x=>cn*x**(n-1)),O(MF(cn,n-1,'\\ln x'),x=>cn*x**(n-1)*ln(x)),O(sum([MF(c,n-1,'\\ln x'),mono(cn,xp(n-1))]),x=>c*x**(n-1)*ln(x)+cn*x**(n-1)),O(mono(c,`\\dfrac{${xp(n)||1}}{x}`),null),O(sum([MF(cn,n-1,'\\ln x'),mono(-c,xp(n-1))]),x=>cn*x**(n-1)*ln(x)-c*x**(n-1))].filter(o=>o.f),
+   `${UV}, სადაც $u=${mono(c,xp(n))}$, $v=\\ln x$: $(${MF(c,n,'\\ln x')})'=${mono(cn,xp(n-1))}\\cdot\\ln x+${mono(c,xp(n))}\\cdot\\dfrac1x=${cor}$.`,{vk:{d:x=>c*x**n*ln(x)}})},
+ ()=>{const c=R(1,5),cor=sum([mono(c,'e^x\\sin x'),mono(c,'e^x\\cos x')]);
+  return MC(PR(`(${mono(c,'e^x\\sin x')})`),O(cor,x=>c*exp(x)*(sin(x)+cos(x))),
+   [O(mono(c,'e^x\\cos x'),x=>c*exp(x)*cos(x)),O(mono(c,'e^x\\sin x'),x=>c*exp(x)*sin(x)),O(sum([mono(c,'e^x\\sin x'),mono(-c,'e^x\\cos x')]),x=>c*exp(x)*(sin(x)-cos(x)))],
+   `${UV}, სადაც $u=${mono(c,'e^x')}$, $v=\\sin x$: $(${mono(c,'e^x\\sin x')})'=${mono(c,'e^x')}\\cdot\\sin x+${mono(c,'e^x')}\\cdot\\cos x=${cor}$.`,{vk:{d:x=>c*exp(x)*sin(x)}})},
+ ()=>{const a=nz(-6,6),b=nz(-6,6),s=a+b;if(a===b||s===0||a*b===s)throw 0;const cor=sum(['2x',''+s]);
+  return MC(PR(`\\bigl((${lin(a)})(${lin(b)})\\bigr)`),O(cor,x=>2*x+s),
+   [O(sum(['2x',''+(-s)]),x=>2*x-s),O(sum(['2x',''+a*b]),x=>2*x+a*b),O(sum(['x',''+s]),x=>x+s),O('1',x=>1),O('2',x=>2)],
+   `${UV}: $1\\cdot(${lin(b)})+(${lin(a)})\\cdot1=${cor}$.`,{vk:{d:x=>(x+a)*(x+b)}})},
+ ()=>{const c=R(1,5),cor=sum([mono(c,'\\cos^2x'),mono(-c,'\\sin^2x')]);
+  return MC(PR(`(${mono(c,'\\sin x\\cos x')})`),O(cor,x=>c*(cos(x)**2-sin(x)**2)),
+   [O(sum([mono(c,'\\cos^2x'),mono(c,'\\sin^2x')]),x=>c),O(sum([mono(c,'\\sin^2x'),mono(-c,'\\cos^2x')]),x=>c*(sin(x)**2-cos(x)**2)),O(mono(-c,'\\sin x\\cos x'),x=>-c*sin(x)*cos(x))],
+   `${UV}, სადაც $u=${mono(c,'\\sin x')}$, $v=\\cos x$: $(${mono(c,'\\sin x\\cos x')})'=${mono(c,'\\cos x')}\\cdot\\cos x+${mono(c,'\\sin x')}\\cdot(-\\sin x)=${cor}$.`,{vk:{d:x=>c*sin(x)*cos(x)}})},
+];
+
+// ---------------- X. შეფარდების წესი
+const QR=e=>`შეფარდების გაწარმოების წესის გამოყენებით იპოვეთ წარმოებული: $\\Bigl(${e}\\Bigr)'=$`;
+const QF="შეფარდების წესი $\\left(\\dfrac uv\\right)'=\\dfrac{u'v-uv'}{v^2}$: ";
+const G10=[
+ ()=>{const a=nz(-5,7),D=`(${lin(a)})^2`;return MC(QR(`\\dfrac{x}{${lin(a)}}`),O(sfrac(a,D),x=>a/(x+a)**2),
+   [O(sfrac(-a,D),x=>-a/(x+a)**2),O(`\\dfrac{${lin(a,'2x')}}{${D}}`,x=>(2*x+a)/(x+a)**2),O('1',x=>1),a!==1?O(`\\dfrac{1}{${D}}`,x=>1/(x+a)**2):null],
+   QF+`$\\dfrac{1\\cdot(${lin(a)})-x\\cdot1}{${D}}=${sfrac(a,D)}$.`,{vk:{d:x=>x/(x+a)}})},
+ ()=>{const a=nz(-5,6),b=nz(-5,6);if(a===b)throw 0;const k=a-b,D=`(${lin(a)})^2`;
+  return MC(QR(`\\dfrac{${lin(b)}}{${lin(a)}}`),O(sfrac(k,D),x=>k/(x+a)**2),
+   [O(sfrac(-k,D),x=>-k/(x+a)**2),O(`\\dfrac{${lin(a+b,'2x')}}{${D}}`,x=>(2*x+a+b)/(x+a)**2),a+b?O(sfrac(a+b,D),x=>(a+b)/(x+a)**2):null,O(`\\dfrac{1}{${D}}`,x=>1/(x+a)**2),O('1',x=>1)],
+   QF+`$\\dfrac{1\\cdot(${lin(a)})-(${lin(b)})\\cdot1}{${D}}=${sfrac(k,D)}$.`,{vk:{d:x=>(x+b)/(x+a)}})},
+ ()=>{const a=R(1,6),D=`(${lin(a)})^2`;return MC(QR(`\\dfrac{x^2}{${lin(a)}}`),O(`\\dfrac{x^2+${2*a}x}{${D}}`,x=>(x*x+2*a*x)/(x+a)**2),
+   [O(`\\dfrac{x^2-${2*a}x}{${D}}`,x=>(x*x-2*a*x)/(x+a)**2),O('2x',x=>2*x),O(`\\dfrac{x^2}{${D}}`,x=>x*x/(x+a)**2)],
+   QF+`$\\dfrac{2x(${lin(a)})-x^2\\cdot1}{${D}}=\\dfrac{x^2+${2*a}x}{${D}}$.`,{long:1,vk:{d:x=>x*x/(x+a)}})},
+ ...[['\\sin x','\\cos x',sin,cos,0],['e^x','e^x',exp,exp,1],['\\ln x',null,ln,null,2],['\\cos x','\\sin x',cos,sin,3]].map(([fn,dfn,F,dF,kind])=>()=>{
+  const n=R(1,3),D=xp(n+1),Xn=xp(n),dn=mono(n,xp(n-1)),f=x=>F(x)/x**n;
+  let cor,cf,ds,mid;
+  if(kind===0){cor=`\\dfrac{x\\cos x-${mono(n,'\\sin x')}}{${D}}`;cf=x=>(x*cos(x)-n*sin(x))/x**(n+1);
+    ds=[O(`\\dfrac{${mono(n,'\\sin x')}-x\\cos x}{${D}}`,x=>(n*sin(x)-x*cos(x))/x**(n+1)),O(`\\dfrac{x\\cos x+${mono(n,'\\sin x')}}{${D}}`,x=>(x*cos(x)+n*sin(x))/x**(n+1)),n===1?O('\\cos x',cos):O(`\\dfrac{\\cos x}{${dn}}`,x=>cos(x)/(n*x**(n-1)))];
+    mid=`\\dfrac{\\cos x\\cdot ${Xn}-\\sin x\\cdot ${dn}}{x^{${2*n}}}`+(n>1?`=\\dfrac{${xp(n-1)}(x\\cos x-${mono(n,'\\sin x')})}{x^{${2*n}}}`:'')}
+  else if(kind===1){cor=`\\dfrac{xe^x-${mono(n,'e^x')}}{${D}}`;cf=x=>(x-n)*exp(x)/x**(n+1);
+    ds=[O(`\\dfrac{xe^x+${mono(n,'e^x')}}{${D}}`,x=>(x+n)*exp(x)/x**(n+1)),O(`\\dfrac{${mono(n,'e^x')}-xe^x}{${D}}`,x=>(n-x)*exp(x)/x**(n+1)),n===1?O('e^x',exp):O(`\\dfrac{e^x}{${dn}}`,x=>exp(x)/(n*x**(n-1)))];
+    mid=`\\dfrac{e^x\\cdot ${Xn}-e^x\\cdot ${dn}}{x^{${2*n}}}`+(n>1?`=\\dfrac{${xp(n-1)}(xe^x-${mono(n,'e^x')})}{x^{${2*n}}}`:'')}
+  else if(kind===2){cor=`\\dfrac{1-${mono(n,'\\ln x')}}{${D}}`;cf=x=>(1-n*ln(x))/x**(n+1);
+    ds=[O(`\\dfrac{${mono(n,'\\ln x')}-1}{${D}}`,x=>(n*ln(x)-1)/x**(n+1)),O(`\\dfrac{1+${mono(n,'\\ln x')}}{${D}}`,x=>(1+n*ln(x))/x**(n+1)),O(`\\dfrac{1}{${mono(n,xp(n))}}`,x=>1/(n*x**n))];
+    mid=`\\dfrac{\\frac1x\\cdot ${Xn}-\\ln x\\cdot ${dn}}{x^{${2*n}}}`+(n>1?`=\\dfrac{${xp(n-1)}(1-${mono(n,'\\ln x')})}{x^{${2*n}}}`:'')}
+  else{cor=`-\\dfrac{x\\sin x+${mono(n,'\\cos x')}}{${D}}`;cf=x=>-(x*sin(x)+n*cos(x))/x**(n+1);
+    ds=[O(`\\dfrac{x\\sin x-${mono(n,'\\cos x')}}{${D}}`,x=>(x*sin(x)-n*cos(x))/x**(n+1)),O(`\\dfrac{${mono(n,'\\cos x')}-x\\sin x}{${D}}`,x=>(n*cos(x)-x*sin(x))/x**(n+1)),n===1?O('-\\sin x',x=>-sin(x)):O(`-\\dfrac{\\sin x}{${dn}}`,x=>-sin(x)/(n*x**(n-1)))];
+    mid=`\\dfrac{-\\sin x\\cdot ${Xn}-\\cos x\\cdot ${dn}}{x^{${2*n}}}`+(n>1?`=-\\dfrac{${xp(n-1)}(x\\sin x+${mono(n,'\\cos x')})}{x^{${2*n}}}`:'')}
+  return MC(QR(`\\dfrac{${fn}}{${Xn}}`),O(cor,cf),ds,QF+`$${mid}=${cor}$.`,{long:1,vk:{d:f}})}),
+ ()=>{const a=R(1,9),D=`(x^2+${a})^2`;return MC(QR(`\\dfrac{x}{x^2+${a}}`),O(`\\dfrac{${a}-x^2}{${D}}`,x=>(a-x*x)/(x*x+a)**2),
+   [O(`\\dfrac{x^2-${a}}{${D}}`,x=>(x*x-a)/(x*x+a)**2),O('\\dfrac{1}{2x}',x=>1/(2*x)),O(`\\dfrac{3x^2+${a}}{${D}}`,x=>(3*x*x+a)/(x*x+a)**2)],
+   QF+`$\\dfrac{1\\cdot(x^2+${a})-x\\cdot2x}{${D}}=\\dfrac{${a}-x^2}{${D}}$.`,{long:1,vk:{d:x=>x/(x*x+a)}})},
+ ()=>{const p=R(1,5),q=nz(-6,7),r=R(1,6),k=-p*r-q;if(k===0)throw 0;const num=sum([mono(p,'x'),''+q]),D=`(x-${r})^2`;
+  return MC(QR(`\\dfrac{${num}}{x-${r}}`),O(sfrac(k,D),x=>k/(x-r)**2),
+   [O(sfrac(-k,D),x=>-k/(x-r)**2),O(''+p,x=>p),(q-p*r)!==k&&(q-p*r)!==-k&&q-p*r?O(sfrac(q-p*r,D),x=>(q-p*r)/(x-r)**2):null,O(sfrac(k+(k>0?1:-1),D),x=>(k+(k>0?1:-1))/(x-r)**2)],
+   QF+`$\\dfrac{${p}(x-${r})-(${num})\\cdot1}{${D}}=\\dfrac{${sum([mono(p,'x'),''+(-p*r)])}${chain(['',mono(-p,'x'),''+(-q)]).slice(0)}}{${D}}=${sfrac(k,D)}$.`,{vk:{d:x=>(p*x+q)/(x-r)}})},
+ ()=>{const n=R(1,3),dn=mono(n,xp(n-1)),cor=`\\dfrac{${dn}-${xp(n)}}{e^x}`;
+  return MC(QR(`\\dfrac{${xp(n)}}{e^x}`),O(cor,x=>(n*x**(n-1)-x**n)/exp(x)),
+   [O(`\\dfrac{${dn}+${xp(n)}}{e^x}`,x=>(n*x**(n-1)+x**n)/exp(x)),O(`\\dfrac{${dn}}{e^x}`,x=>n*x**(n-1)/exp(x)),O(`\\dfrac{${xp(n)}-${dn}}{e^x}`,x=>(x**n-n*x**(n-1))/exp(x))],
+   QF+`$\\dfrac{${dn}\\cdot e^x-${xp(n)}\\cdot e^x}{(e^x)^2}=\\dfrac{e^x(${dn}-${xp(n)})}{e^{2x}}=${cor}$.`,{vk:{d:x=>x**n/exp(x)}})},
+];
+
+// ---------------- XI. რთული ფუნქცია
+const CH=e=>`რთული ფუნქციის გაწარმოების წესის გამოყენებით იპოვეთ წარმოებული: $${e}'=$`;
+const G11=[
+ ()=>{const k=R(2,9);return MC(CH(`(\\cos ${k}x)`),O(`-${k}\\sin ${k}x`,x=>-k*sin(k*x)),
+   [O(`${k}\\cos ${k}x`,x=>k*cos(k*x)),O(`-\\sin ${k}x`,x=>-sin(k*x)),O(`${k}\\sin ${k}x`,x=>k*sin(k*x))],
+   `რთული ფუნქციის წარმოებული $(\\cos u)'=-\\sin u\\cdot u'$: $(\\cos ${k}x)'=-\\sin ${k}x\\cdot(${k}x)'=-${k}\\sin ${k}x$.`,{vk:{d:x=>cos(k*x)}})},
+ ()=>{const k=R(2,9);return MC(CH(`(\\sin ${k}x)`),O(`${k}\\cos ${k}x`,x=>k*cos(k*x)),
+   [O(`${k}\\sin ${k}x`,x=>k*sin(k*x)),O(`-${k}\\cos ${k}x`,x=>-k*cos(k*x)),O(`\\cos ${k}x`,x=>cos(k*x))],
+   `რთული ფუნქციის წარმოებული $(\\sin u)'=\\cos u\\cdot u'$: $(\\sin ${k}x)'=\\cos ${k}x\\cdot(${k}x)'=${k}\\cos ${k}x$.`,{vk:{d:x=>sin(k*x)}})},
+ ()=>{let k;do k=nz(-6,9);while(Math.abs(k)===1);const E=`e^{${k}x}`;
+  return MC(CH(`\\bigl(${E}\\bigr)`),O(`${k}${E}`,x=>k*exp(k*x)),
+   [O(E,x=>exp(k*x)),O(`${-k}${E}`,x=>-k*exp(k*x)),O(`${k}x${E}`,x=>k*x*exp(k*x)),k>0?O(`\\dfrac1{${k}}${E}`,x=>exp(k*x)/k):null],
+   `$\\bigl(e^u\\bigr)'=e^u\\cdot u'$: $${E}\\cdot(${k}x)'=${k}${E}$.`,{vk:{d:x=>exp(k*x)}})},
+ ()=>{const a=R(2,5),b=nz(-6,7),n=R(2,5),base=sum([mono(a,'x'),''+b]),pw=e=>e===1?`(${base})`:`(${base})^{${e}}`,g=x=>a*x+b;
+  return MC(CH(`\\bigl(${pw(n)}\\bigr)`),O(`${n*a}${pw(n-1)}`,x=>n*a*g(x)**(n-1)),
+   [O(`${n}${pw(n-1)}`,x=>n*g(x)**(n-1)),O(`${a}${pw(n-1)}`,x=>a*g(x)**(n-1)),O(`${n*a}${pw(n)}`,x=>n*a*g(x)**n)],
+   `$\\bigl(u^{${n}}\\bigr)'=${n}${n-1===1?'u':`u^{${n-1}}`}\\cdot u'$: $${n}${pw(n-1)}\\cdot(${base})'=${n}${pw(n-1)}\\cdot${a}=${n*a}${pw(n-1)}$.`,{vk:{d:x=>g(x)**n}})},
+ ()=>{const n=R(2,4),E=`e^{x^{${n}}}`;return MC(CH(`\\bigl(${E}\\bigr)`),O(`${mono(n,xp(n-1))}${E}`,x=>n*x**(n-1)*exp(x**n)),
+   [O(E,x=>exp(x**n)),O(`e^{${mono(n,xp(n-1))}}`,x=>exp(n*x**(n-1))),O(`x^{${n}}e^{x^{${n}}-1}`,x=>x**n*exp(x**n-1))],
+   `$\\bigl(e^u\\bigr)'=e^u\\cdot u'$: $${E}\\cdot(x^{${n}})'=${mono(n,xp(n-1))}${E}$.`,{vk:{d:x=>exp(x**n)}})},
+ ()=>{const k=R(2,9);return MC(CH(`\\bigl(\\ln ${k}x\\bigr)`),O('\\dfrac1x',x=>1/x),
+   [O(`\\dfrac{${k}}{x}`,x=>k/x),O(`\\dfrac{1}{${k}x}`,x=>1/(k*x)),O(`${k}\\ln x`,x=>k*ln(x))],
+   `$\\bigl(\\ln u\\bigr)'=\\dfrac{u'}{u}$: $\\dfrac{(${k}x)'}{${k}x}=\\dfrac{${k}}{${k}x}=\\dfrac1x$.`,{vk:{d:x=>ln(k*x)}})},
+];
+
+// ---------------- XII. უდიდესი / უმცირესი მნიშვნელობა
+function ext(tex,f,a,b,at,bt,ask,inc,dtex,valtex){
+  // inc: true → increasing
+  const atMin=inc?'a':'b',which=ask==='min'?atMin:(atMin==='a'?'b':'a');
+  const xv=which==='a'?a:b,xt=which==='a'?at:bt,val=Math.round(f(xv)),other=Math.round(f(which==='a'?b:a));
+  const stmt=`$f(x)=${tex}$ ფუნქციის ${ask==='min'?'უმცირესი':'უდიდესი'} მნიშვნელობა $[${at};${bt}]$ სეგმენტზე ტოლია:`;
+  const side=which==='a'?'მარცხენა':'მარჯვენა';
+  const sol=`$f'(x)=${dtex}$, ფუნქცია ${inc?'ზრდადია':'კლებადია'}, ამიტომ ${ask==='min'?'უმცირესი':'უდიდესი'} მნიშვნელობა ${side} ბოლოშია: $f(${xt})=${valtex(xv,xt)}=${val}$.`;
+  return {stmt,val,other,sol,plot:{f,a,b,at:String(at),bt:String(bt),cap:`f(x)=${tex},\\ [${at};${bt}]`,mx:xv,my:f(xv),lab:ask==='min'?'min':'max'}};
+}
+const mkXII=(e,extra)=>MC(e.stmt,N(e.val),numC(e.val,[e.other,...extra]),e.sol,{plot:e.plot,vk:{num:()=>{let m=e.plot.lab==='min'?Infinity:-Infinity;for(let i=0;i<=2000;i++){const x=e.plot.a+(e.plot.b-e.plot.a)*i/2000,y=e.plot.f(x);m=e.plot.lab==='min'?Math.min(m,y):Math.max(m,y)}return m},val:e.val,tol:1e-6}});
+const AK=()=>pick(['min','max']);
+const G12=[
+ ()=>{const p=R(2,5),q=nz(-6,8),a=R(-2,3),b=a+R(2,4),ask=AK();
+  const e=ext(sum([mono(p,'x'),''+q]),x=>p*x+q,a,b,a,b,ask,true,`${p}>0`,(x,t)=>chain([`${p}\\cdot${P(x)}`,''+q]));return mkXII(e,[a,b,q,e.val+p])},
+ ()=>{const p=R(2,5),q=R(3,12),a=R(-1,2),b=a+R(2,3),ask=AK();
+  const e=ext(sum([mono(-p,'x'),''+q]),x=>-p*x+q,a,b,a,b,ask,false,`-${p}<0`,(x,t)=>chain([`-${p}\\cdot${P(x)}`,''+q]));return mkXII(e,[a,b,q,e.val-p])},
+ ()=>{const a=R(1,4),b=a+R(1,3),ask=AK();
+  const e=ext('x^2',x=>x*x,a,b,a,b,ask,true,`2x>0,\\ x\\in[${a};${b}]`,(x,t)=>`${x}^2`);return mkXII(e,[a,b,2*b,2*a])},
+ ()=>{const a=R(-2,1),b=Math.max(1,a+1)+R(0,2),ask=AK();
+  const e=ext('x^3',x=>x**3,a,b,a,b,ask,true,'3x^2\\ge0',(x,t)=>`${P(x)}^3`);return mkXII(e,[a,b,3*b,b*b])},
+ ()=>{const k=R(1,5),a=R(0,2),b=a+R(1,3),ask=AK();
+  const e=ext(sum(['x^2',mono(k,'x')]),x=>x*x+k*x,a,b,a,b,ask,true,`2x+${k}>0,\\ x\\in[${a};${b}]`,(x,t)=>chain([`${P(x)}^2`,`${k}\\cdot${P(x)}`]));return mkXII(e,[a,b,k,e.val+1])},
+ ()=>{const c=R(2,4),a=R(0,1),b=a+R(1,c===4?2:3),ask=AK();
+  const e=ext(`${c}^x`,x=>c**x,a,b,a,b,ask,true,`${c}^x\\ln${c}>0`,(x,t)=>`${c}^{${x}}`);return mkXII(e,[a,b,c*b,c])},
+ ()=>{const m=R(1,4),n=m+R(1,3),ask=AK();
+  const e=ext('\\sqrt{x}',Math.sqrt,m*m,n*n,m*m,n*n,ask,true,'\\dfrac{1}{2\\sqrt x}>0',(x,t)=>`\\sqrt{${x}}`);return mkXII(e,[m*m,n*n,0,m+n])},
+ ()=>{const a=R(1,4),b=a+R(1,3),L=a*b/gcd(a,b),k=L*R(1,2),ask=AK();
+  const e=ext(`\\dfrac{${k}}{x}`,x=>k/x,a,b,a,b,ask,false,`-\\dfrac{${k}}{x^2}<0`,(x,t)=>`\\dfrac{${k}}{${x}}`);return mkXII(e,[a,b,k,0])},
+ ()=>{const m=R(0,1),n=m+R(1,3),et=e=>e===0?'1':e===1?'e':`e^{${e}}`,ask=AK();
+  const e=ext('\\ln x',ln,Math.E**m,Math.E**n,et(m),et(n),ask,true,'\\dfrac1x>0',(x,t)=>`\\ln ${t}`);return mkXII(e,[m+n,n+1,1,-1,2])},
+];
+
+// ---------------- XIII. განუსაზღვრელი ინტეგრალი
+const IN=e=>`გამოთვალეთ განუსაზღვრელი ინტეგრალი: $\\displaystyle\\int ${e}=$`;
+const C='+C';
+const G13=[
+ ()=>{const n=R(2,9);return MC(IN(`x^{${n}}\\,dx`),O(`\\dfrac{x^{${n+1}}}{${n+1}}`+C,x=>x**(n+1)/(n+1)),
+   [O(`x^{${n+1}}`+C,x=>x**(n+1)),O(mono(n,xp(n-1))+C,x=>n*x**(n-1)),O(`\\dfrac{x^{${n}}}{${n}}`+C,x=>x**n/n)],
+   `$\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$: $\\displaystyle\\int x^{${n}}\\,dx=\\frac{x^{${n+1}}}{${n+1}}+C$.`,{vk:{a:x=>x**n}})},
+ ()=>{const p=2*R(1,4),h=p/2,q=nz(-6,9),cor=sum([mono(h,'x^2'),mono(q,'x')])+C;
+  return MC(IN(`(${sum([mono(p,'x'),''+q])})\\,dx`),O(cor,x=>h*x*x+q*x),
+   [O(sum([mono(p,'x^2'),mono(q,'x')])+C,x=>p*x*x+q*x),O(`${p}`+C,x=>p),O(mono(h,'x^2')+C,x=>h*x*x),O(sum([mono(h,'x^2'),''+q])+C,x=>h*x*x+q)],
+   `$\\displaystyle\\int(${sum([mono(p,'x'),''+q])})\\,dx=${chain([`${p}\\cdot\\frac{x^2}{2}`,mono(q,'x')])}+C=${cor}$.`,{vk:{a:x=>p*x+q}})},
+ ()=>{const c=R(1,9);return MC(IN(`${mono(c,'\\cos x')}\\,dx`),O(mono(c,'\\sin x')+C,x=>c*sin(x)),
+   [O(mono(c,'\\cos x')+C,x=>c*cos(x)),O(mono(-c,'\\sin x')+C,x=>-c*sin(x)),O(mono(-c,'\\cos x')+C,x=>-c*cos(x))],
+   c===1?'ცხრილის ფორმულა: $\\displaystyle\\int\\cos x\\,dx=\\sin x+C$.':`მუდმივი მამრავლი გადის ინტეგრალის ნიშნის გარეთ და $\\displaystyle\\int\\cos x\\,dx=\\sin x+C$: $\\displaystyle\\int ${c}\\cos x\\,dx=${c}\\sin x+C$.`,{vk:{a:x=>c*cos(x)}})},
+ ()=>{const c=R(1,9);return MC(IN(`${mono(c,'\\sin x')}\\,dx`),O(mono(-c,'\\cos x')+C,x=>-c*cos(x)),
+   [O(mono(c,'\\cos x')+C,x=>c*cos(x)),O(mono(-c,'\\sin x')+C,x=>-c*sin(x)),O(mono(c,'\\sin x')+C,x=>c*sin(x))],
+   c===1?'ცხრილის ფორმულა: $\\displaystyle\\int\\sin x\\,dx=-\\cos x+C$.':`მუდმივი მამრავლი გადის ინტეგრალის ნიშნის გარეთ და $\\displaystyle\\int\\sin x\\,dx=-\\cos x+C$: $\\displaystyle\\int ${c}\\sin x\\,dx=-${c}\\cos x+C$.`,{vk:{a:x=>c*sin(x)}})},
+ ()=>{const c=R(1,9);return MC(IN(`${mono(c,'e^x')}\\,dx`),O(mono(c,'e^x')+C,x=>c*exp(x)),
+   [c>1?O('e^x'+C,exp):null,O(mono(c,'xe^x')+C,x=>c*x*exp(x)),O(`\\dfrac{${c===1?'':c}e^{x+1}}{x+1}`+C,x=>c*exp(x+1)/(x+1)),O(mono(c,'\\ln x')+C,x=>c*ln(x))],
+   c===1?'ცხრილის ფორმულა: $\\displaystyle\\int e^x\\,dx=e^x+C$.':`$\\displaystyle\\int e^x\\,dx=e^x+C$, ამიტომ $\\displaystyle\\int ${c}e^x\\,dx=${c}e^x+C$.`,{vk:{a:x=>c*exp(x)}})},
+ ()=>{const c=R(1,9),st=c===1?'\\frac{dx}{x}':`\\frac{${c}\\,dx}{x}`;return MC(IN(st),O(mono(c,'\\ln|x|')+C,x=>c*ln(x)),
+   [O(`\\dfrac{${c}}{x^2}`+C,x=>c/x/x),O(`-\\dfrac{${c}}{x^2}`+C,x=>-c/x/x),O(mono(c,'x')+C,x=>c*x)],
+   c===1?'ცხრილის ფორმულა: $\\displaystyle\\int\\frac{dx}{x}=\\ln|x|+C$.':`$\\displaystyle\\int\\frac{dx}{x}=\\ln|x|+C$, ამიტომ $\\displaystyle\\int${st}=${c}\\ln|x|+C$.`,{vk:{a:x=>c/x}})},
+ ()=>{const c=pick([1,3,6,9]),cs=c===1?'':''+c;return MC(IN(`${cs}\\sqrt{x}\\,dx`),O(fcm(2*c,3,'x^{3/2}')+C,x=>2*c/3*x**1.5),
+   [O(fcm(3*c,2,'x^{3/2}')+C,x=>1.5*c*x**1.5),O(`\\dfrac{${c}}{2\\sqrt{x}}`+C,x=>c/(2*Math.sqrt(x))),O(mono(c,'x^{3/2}')+C,x=>c*x**1.5)],
+   `$\\sqrt x=x^{1/2}$: $\\displaystyle\\int ${cs}x^{1/2}\\,dx=${c===1?'':c+'\\cdot'}\\frac{x^{3/2}}{3/2}+C=${fcm(2*c,3,'x^{3/2}')}+C$.`,{vk:{a:x=>c*Math.sqrt(x)}})},
+ ()=>{const n=R(2,5),m=n-1,r=m===1?'\\dfrac1x':`\\dfrac{1}{${m}x^{${m}}}`;return MC(IN(`\\frac{dx}{x^{${n}}}`),O('-'+r+C,x=>-1/(m*x**m)),
+   [O(r+C,x=>1/(m*x**m)),O(`-\\dfrac{${n}}{x^{${n+1}}}`+C,x=>-n/x**(n+1)),O(`\\ln x^{${n}}`+C,x=>n*ln(x))],
+   `$\\dfrac1{x^{${n}}}=x^{-${n}}$: $\\displaystyle\\int x^{-${n}}\\,dx=\\frac{x^{-${m}}}{-${m}}+C=-${r}+C$.`,{vk:{a:x=>x**(-n)}})},
+ ()=>{const k=R(2,15);return MC(IN(`${k}\\,dx`),O(`${k}x`+C,x=>k*x),
+   [O(fcm(k,2,'x^2')+C,x=>k*x*x/2),O(`${k}`+C,x=>k),O(`\\dfrac{x}{${k}}`+C,x=>x/k)],
+   `$\\displaystyle\\int k\\,dx=kx+C$, ამიტომ $\\displaystyle\\int${k}\\,dx=${k}x+C$.`,{vk:{a:x=>k}})},
+ ()=>{const a=R(1,3),b=nz(-3,3),c=nz(-5,5),ig=sum([mono(3*a,'x^2'),mono(2*b,'x'),''+c]),cor=sum([mono(a,'x^3'),mono(b,'x^2'),mono(c,'x')])+C;
+  return MC(IN(`(${ig})\\,dx`),O(cor,x=>a*x**3+b*x*x+c*x),
+   [O(sum([mono(6*a,'x'),''+2*b])+C,x=>6*a*x+2*b),O(sum([mono(3*a,'x^3'),mono(2*b,'x^2'),mono(c,'x')])+C,x=>3*a*x**3+2*b*x*x+c*x),O(sum([mono(a,'x^3'),mono(2*b,'x^2'),mono(c,'x')])+C,x=>a*x**3+2*b*x*x+c*x)],
+   `$\\displaystyle\\int(${ig})\\,dx=${chain([`${3*a}\\cdot\\frac{x^3}{3}`,`${2*b}\\cdot\\frac{x^2}{2}`,mono(c,'x')])}+C=${cor}$.`,{vk:{a:x=>3*a*x*x+2*b*x+c}})},
+];
+
+// ---------------- XIV. განსაზღვრული ინტეგრალი
+const DI=(lo,hi,e)=>`გამოთვალეთ განსაზღვრული ინტეგრალი: $\\displaystyle\\int_{${lo}}^{${hi}} ${e}=$`;
+const vkI=(f,a,b,val)=>({num:()=>simpson(f,a,b),val,tol:1e-6});
+function simpson(f,a,b,n=2000){const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+const G14=[
+ ()=>{const a=R(0,4),b=a+2*R(1,3),v=(b*b-a*a)/2;return MC(DI(a,b,'x\\,dx'),N(v),numC(v,[b*b-a*a,b-a,2*v+1,v+b]),
+   `$\\displaystyle\\int_{${a}}^{${b}}x\\,dx=\\frac{x^2}{2}\\Big|_{${a}}^{${b}}=\\frac{${b*b}}{2}-\\frac{${a*a}}{2}=${v}$.`,{vk:vkI(x=>x,a,b,v)})},
+ ()=>{const a=R(0,2),b=a+3,v=(b**3-a**3)/3;return MC(DI(a,b,'x^2\\,dx'),N(v),numC(v,[b**3-a**3,b*b-a*a,v+b,2*v]),
+   `$\\displaystyle\\int_{${a}}^{${b}}x^2\\,dx=\\frac{x^3}{3}\\Big|_{${a}}^{${b}}=\\frac{${b**3}}{3}-\\frac{${a**3}}{3}=\\frac{${b**3-a**3}}{3}=${v}$.`,{vk:vkI(x=>x*x,a,b,v)})},
+ ()=>{const k=2*R(1,3),h=k/2,a=R(0,3),b=a+R(1,3),v=h*(b*b-a*a);return MC(DI(a,b,`${k}x\\,dx`),N(v),numC(v,[k*(b*b-a*a),b*b-a*a,h*b*b,v+k]),
+   `$\\displaystyle\\int_{${a}}^{${b}}${k}x\\,dx=${mono(h,'x^2')}\\Big|_{${a}}^{${b}}=${h*b*b}-${h*a*a}=${v}$.`,{vk:vkI(x=>k*x,a,b,v)})},
+ ()=>{const c=R(1,9);return MC(DI(0,'\\pi',`${mono(c,'\\sin x')}\\,dx`),N(2*c),numC(2*c,[0,c,-2*c,4*c]),
+   `$\\displaystyle\\int_0^{\\pi}${mono(c,'\\sin x')}\\,dx=${mono(-c,'\\cos x')}\\Big|_0^{\\pi}=${mono(-c,'\\cos\\pi')}+${mono(c,'\\cos0')}=${c}+${c}=${2*c}$.`,{vk:vkI(x=>c*sin(x),0,Math.PI,2*c)})},
+ ()=>{const p=2*R(1,3),q=R(1,6),a=R(0,2),b=a+R(1,3),F=x=>p/2*x*x+q*x,v=F(b)-F(a);
+  return MC(DI(a,b,`(${sum([mono(p,'x'),''+q])})\\,dx`),N(v),numC(v,[F(b),v-q*(b-a),v+(b-a),p*(b*b-a*a)+q*(b-a)]),
+   `$\\displaystyle\\int_{${a}}^{${b}}(${sum([mono(p,'x'),''+q])})\\,dx=(${sum([mono(p/2,'x^2'),mono(q,'x')])})\\Big|_{${a}}^{${b}}=${F(b)}-${F(a)}=${v}$.`,{vk:vkI(x=>p*x+q,a,b,v)})},
+ ()=>{const n=R(1,5),up=n===1?'e':`e^{${n}}`;return MC(DI(1,up,'\\frac{dx}{x}'),N(n),numC(n,[0,n+1,1,2*n,n-1]),
+   `$\\displaystyle\\int_1^{${up}}\\frac{dx}{x}=\\ln x\\Big|_1^{${up}}=\\ln ${up}-\\ln1=${n}-0=${n}$.`,{vk:vkI(x=>1/x,1,Math.E**n,n)})},
+ ()=>{const b=R(1,3),q=R(1,6),v=b**3+q*b;return MC(DI(0,b,`(3x^2+${q})\\,dx`),N(v),numC(v,[b**3,3*b**3+q*b,v+q,6*b+q]),
+   `$\\displaystyle\\int_0^{${b}}(3x^2+${q})\\,dx=(${sum(['x^3',mono(q,'x')])})\\Big|_0^{${b}}=${b**3}+${q*b}-0=${v}$.`,{vk:vkI(x=>3*x*x+q,0,b,v)})},
+ ()=>{const m=pick([1,3,5,7]),a=R(1,3),t=a**(m+1);return MC(DI(-a,a,`${xp(m)}\\,dx`),N(0),numC(0,[t,2*t/(m+1),-t,2*a,1]),
+   `$\\displaystyle\\int_{-${a}}^{${a}}${xp(m)}\\,dx=\\frac{x^{${m+1}}}{${m+1}}\\Big|_{-${a}}^{${a}}=\\frac{${t}}{${m+1}}-\\frac{${t}}{${m+1}}=0$.`,{vk:vkI(x=>x**m,-a,a,0)})},
+ ()=>{const c=R(1,9);return MC(DI(0,'\\pi/2',`${mono(c,'\\cos x')}\\,dx`),N(c),numC(c,[0,-c,2*c,c+1]),
+   `$\\displaystyle\\int_0^{\\pi/2}${mono(c,'\\cos x')}\\,dx=${mono(c,'\\sin x')}\\Big|_0^{\\pi/2}=${mono(c,'\\sin\\frac{\\pi}{2}')}-${mono(c,'\\sin0')}=${c}$.`,{vk:vkI(x=>c*cos(x),0,Math.PI/2,c)})},
+];
+
+// ---------------- XV. ფიგურის ფართობი
+const AR=(f,word,bnd)=>`$y=${f}$ ${word}, $Ox$ ღერძით და ${bnd} შემოსაზღვრული ფიგურის ფართობი ტოლია:`;
+const one=b=>`$x=${b}$ წრფით`,two=(a,b)=>`$x=${a}$, $x=${b}$ წრფეებით`;
+const PAR='პარაბოლით',LN='წრფით';
+const mkXV=(stmt,v,cands,sol,f,a,b)=>MC(stmt,N(v),numC(v,cands),sol,{plot:{f,a,b,area:1,cap:(stmt.match(/^\$(y=[^$]*)\$/)||[])[1]},vk:vkI(f,a,b,v)});
+const G15=[
+ ()=>{const b=pick([3,6]),v=b**3/3;return mkXV(AR('x^2',PAR,one(b)),v,[b**3,b*b,2*v,v/3],
+   `$x\\in[0;${b}]$-ზე $x^2\\ge0$, ამიტომ $S=\\displaystyle\\int_0^{${b}}x^2\\,dx=\\frac{x^3}{3}\\Big|_0^{${b}}=\\frac{${b**3}}{3}=${v}$.`,x=>x*x,0,b)},
+ ()=>{let k,b;do{k=R(1,4);b=R(2,6)}while((k*b*b)%2);const v=k*b*b/2;return mkXV(AR(mono(k,'x'),LN,one(b)),v,[k*b*b,b*b,v+b,2*v],
+   `$S=\\displaystyle\\int_0^{${b}}${mono(k,'x')}\\,dx=${k===1?'\\frac{x^2}{2}':fcm(k,2,'x^2')}\\Big|_0^{${b}}=${v}$.`,x=>k*x,0,b)},
+ ()=>{const b=3,q=R(1,5),v=9+q*b;return mkXV(AR(`x^2+${q}`,PAR,two(0,b)),v,[9,v+q,b*b+q,2*v],
+   `$S=\\displaystyle\\int_0^{${b}}(x^2+${q})\\,dx=\\Bigl(\\frac{x^3}{3}+${mono(q,'x')}\\Bigr)\\Big|_0^{${b}}=9+${q*b}=${v}$.`,x=>x*x+q,0,b)},
+ ()=>{const b=pick([2,4,6]),q=R(1,6),v=b*b/2+q*b;return mkXV(AR(`x+${q}`,LN,two(0,b)),v,[b*b/2,q*b,v+b,b*b+q*b],
+   `$S=\\displaystyle\\int_0^{${b}}(x+${q})\\,dx=\\Bigl(\\frac{x^2}{2}+${mono(q,'x')}\\Bigr)\\Big|_0^{${b}}=${b*b/2}+${q*b}=${v}$.`,x=>x+q,0,b)},
+ ()=>{const [m,r]=pick([[3,1],[6,1],[9,1],[12,1],[1,3],[3,2],[2,3]]),c=m*r*r,v=4*m*r**3/3,Fr=c*r-m*r**3/3;
+  const Fx=m%3===0?mono(m/3,'x^3'):`\\frac{${m===1?'':m}x^3}{3}`;
+  return mkXV(`$y=${c}-${mono(m,'x^2')}$ პარაბოლით და $Ox$ ღერძით შემოსაზღვრული ფიგურის ფართობი ტოლია:`,v,[v/2,2*v,2*r*c,Fr,v+c],
+   `პარაბოლა $Ox$ ღერძს კვეთს წერტილებში $${c}-${mono(m,'x^2')}=0\\Rightarrow x=\\pm${r}$. მაშასადამე, \\[S=\\int_{-${r}}^{${r}}(${c}-${mono(m,'x^2')})\\,dx=\\Bigl(${c}x-${Fx}\\Bigr)\\Big|_{-${r}}^{${r}}=${Fr}-(${-Fr})=${v}.\\]`,x=>c-m*x*x,-r,r)},
+ ()=>{const c=R(2,9),a=R(0,3),b=a+R(2,5),v=c*(b-a);return mkXV(AR(''+c,LN,two(a,b)),v,[c*b,c+b-a,v+c,c*(a+b)],
+   `$S=\\displaystyle\\int_{${a}}^{${b}}${c}\\,dx=${c}x\\Big|_{${a}}^{${b}}=${c*b}-${c*a}=${v}$ (მართკუთხედი $${b-a}\\times${c}$).`,x=>c,a,b)},
+ ()=>{const k=pick([3,6]),h=k/3,a=R(0,2),b=a+R(1,2),v=h*(b**3-a**3);return mkXV(AR(`${k}x^2`,PAR,two(a,b)),v,[k*(b**3-a**3),h*b**3,v+k,b**3-a**3],
+   `$S=\\displaystyle\\int_{${a}}^{${b}}${k}x^2\\,dx=${mono(h,'x^3')}\\Big|_{${a}}^{${b}}=${h*b**3}-${h*a**3}=${v}$.`,x=>k*x*x,a,b)},
+ ()=>{const q=R(0,5),a=R(0,3),b=a+R(1,3),F=x=>x*x+q*x,v=F(b)-F(a);return mkXV(AR(sum(['2x',''+q]),LN,two(a,b)),v,[F(b),v+(b-a),2*v,b*b-a*a],
+   `$S=\\displaystyle\\int_{${a}}^{${b}}(${sum(['2x',''+q])})\\,dx=(${sum(['x^2',mono(q,'x')])})\\Big|_{${a}}^{${b}}=${F(b)}-${F(a)}=${v}$.`,x=>2*x+q,a,b)},
+];
+
+// ---------------- XVI. კერძო წარმოებულები
+const mXY=t=>mono(t.c,xp(t.i,'x')+xp(t.j,'y'));
+const pXY=ts=>sum(ts.map(mXY));
+const dXY=(ts,v)=>ts.filter(t=>(v==='x'?t.i:t.j)>0).map(t=>v==='x'?{c:t.c*t.i,i:t.i-1,j:t.j}:{c:t.c*t.j,i:t.i,j:t.j-1});
+const fXY=ts=>(x,y)=>ts.reduce((s,t)=>s+t.c*x**t.i*y**t.j,0);
+const OP=ts=>O(pXY(ts),fXY(ts));
+function G16(){
+  const T=(c,i,j)=>({c,i,j});let ts,v=pick(['x','y']);
+  switch(R(0,7)){
+   case 0:{const m=R(2,4),n=R(2,4);ts=[T(R(1,5),m,0),T(R(1,5),0,n)];break}
+   case 1:ts=[T(1,R(2,5),1)];break;
+   case 2:{const p=R(1,9);let q;do q=R(1,9);while(q===p);ts=[T(p,1,0),T(q,0,1)];break}
+   case 3:ts=[T(1,1,R(2,5))];break;
+   case 4:ts=[T(1,R(2,4),0),T(nz(-5,5),1,1),T(1,0,2)];break;
+   case 5:{v=pick(['x','y']);ts=[T(R(2,4),R(2,3),R(2,4)),v==='y'?T(1,0,1):T(1,1,0)];break}
+   case 6:ts=[T(1,R(2,3),R(2,3)),T(nz(-6,6),1,0),T(nz(-6,6),0,1)];break;
+   default:ts=[T(R(2,5),R(4,5),0),T(1,2,1),T(nz(-5,5),0,2)];v='y';
+  }
+  const o=v==='x'?'y':'x',d=dXY(ts,v);if(!d.length)throw 0;
+  const keep=ts.map(t=>(v==='x'?t.i:t.j)>0?(v==='x'?{c:t.c*t.i,i:t.i-1,j:t.j}:{c:t.c*t.j,i:t.i,j:t.j-1}):t);
+  const forgot=ts.filter(t=>(v==='x'?t.i:t.j)>0).map(t=>v==='x'?{c:t.c,i:t.i-1,j:t.j}:{c:t.c,i:t.i,j:t.j-1});
+  const noDec=ts.filter(t=>(v==='x'?t.i:t.j)>0).map(t=>v==='x'?{c:t.c*t.i,i:t.i,j:t.j}:{c:t.c*t.j,i:t.i,j:t.j});
+  const flip=d.map((t,k)=>k===d.length-1?{...t,c:-t.c}:t);
+  const steps=ts.map(t=>(v==='x'?t.i:t.j)>0?mXY(v==='x'?{c:t.c*t.i,i:t.i-1,j:t.j}:{c:t.c*t.j,i:t.i,j:t.j-1}):'0');
+  const st=chain(steps),cor=pXY(d);
+  const f=fXY(ts);
+  return MC(`იპოვეთ ორი ცვლადის ფუნქციის კერძო წარმოებული: $z=${pXY(ts)}$. $\\dfrac{\\partial z}{\\partial ${v}}=$`,OP(d),
+   [dXY(ts,o).length?OP(dXY(ts,o)):null,OP(keep),OP(forgot),OP(noDec),OP(flip),OP(ts)],
+   `$${o}$-ს ვთვლით მუდმივად: $\\dfrac{\\partial z}{\\partial ${v}}=${st===cor?'':st+'='}${cor}$.`,{vk:{pd:f,v}});
+}
+
+const TOPICS=[
+ ['I','ვექტორები: მოქმედებები და სიგრძე',G1],
+ ['II','სკალარული ნამრავლი',G2],
+ ['III','შერეული ნამრავლი',[G3]],
+ ['IV','ვექტორული ნამრავლი',[()=>magProb(false)]],
+ ['V','ზღვარი: პირდაპირი ჩასმა',G5],
+ ['VI','ზღვარი: 0/0 განუზღვრელობა',G6],
+ ['VII','ზღვარი უსასრულობაში',[G7]],
+ ['VIII','წარმოებულების ცხრილი',G8],
+ ['IX','ნამრავლის გაწარმოება',G9],
+ ['X','შეფარდების გაწარმოება',G10],
+ ['XI','რთული ფუნქციის გაწარმოება',G11],
+ ['XII','ფუნქციის უდიდესი და უმცირესი მნიშვნელობის პოვნა',G12],
+ ['XIII','განუსაზღვრელი ინტეგრალი',G13],
+ ['XIV','განსაზღვრული ინტეგრალი',G14],
+ ['XV','ფიგურის ფართობი',G15],
+ ['XVI','კერძო წარმოებულები',[G16]],
+];
+function generate(ti){for(let k=0;k<200;k++){try{return {...pick(TOPICS[ti][2])(),topic:ti}}catch(e){}}throw new Error('gen failed '+ti)}
+
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LET=['ა','ბ','გ','დ'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let stats=TOPICS.map(()=>({c:0,n:0}));
+try{const s=JSON.parse(localStorage.getItem('calc-final-stats')||'null');if(Array.isArray(s)&&s.length===16)stats=s}catch(e){}
+const save=()=>{try{localStorage.setItem('calc-final-stats',JSON.stringify(stats))}catch(e){}};
+const S={mode:'topic',ti:0,p:null,done:false,showSol:false,choice:null,ses:{c:0,n:0},test:null};
+try{const t=+localStorage.getItem('calc-final-topic');if(t>=0&&t<16)S.ti=t}catch(e){}
+
+function typeset(el){
+  if(window.__mjReady&&MathJax.typesetPromise){MathJax.typesetClear&&MathJax.typesetClear([el]);MathJax.typesetPromise([el]).catch(()=>{})}
+}
+document.addEventListener('mjready',()=>typeset($('card')));
+
+function sup(s){return String(s).replace(/\^\{(\d+)\}/g,(m,d)=>[...d].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''))}
+function plotSVG(pl){
+  const W=360,H=240,m=26;const {f,a,b}=pl;const span=b-a,pad=span*.3+.6;
+  const lo=Math.min(a,0)-pad*.6,hi=Math.max(b,0)+pad*.6;
+  let ys=[0];for(let i=0;i<=200;i++){const y=f(a+span*i/200);if(isFinite(y))ys.push(y)}
+  let y0=Math.min(...ys),y1=Math.max(...ys);const py=(y1-y0)*.15+.5;y0-=py;y1+=py;
+  const X=x=>m+(x-lo)/(hi-lo)*(W-2*m),Y=y=>H-m-(y-y0)/(y1-y0)*(H-2*m);
+  const path=(x0,x1,n)=>{let d='',pen=false;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(!isFinite(y)||y<y0||y>y1){pen=false;continue}d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}return d};
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ფუნქციის გრაფიკი">`;
+  if(pl.area){let d=`M${X(a)} ${Y(0)}`;for(let i=0;i<=120;i++){const x=a+span*i/120;d+=`L${X(x).toFixed(1)} ${Y(Math.max(y0,Math.min(y1,f(x)))).toFixed(1)}`}d+=`L${X(b)} ${Y(0)}Z`;s+=`<path d="${d}" class="pa"/>`}
+  if(y0<0&&y1>0)s+=`<line x1="${m-6}" x2="${W-m+6}" y1="${Y(0)}" y2="${Y(0)}" class="ax"/>`;
+  if(lo<0&&hi>0)s+=`<line y1="${m-6}" y2="${H-m+6}" x1="${X(0)}" x2="${X(0)}" class="ax"/>`;
+  s+=`<text x="${W-m+4}" y="${Y(0)-6}" font-size="12" class="tm">x</text><text x="${X(0)+6}" y="${m-8}" font-size="12" class="tm">y</text>`;
+  s+=`<path d="${path(lo,hi,300)}" class="cg"/>`;
+  s+=`<path d="${path(a,b,200)}" class="cb"/>`;
+  for(const [x,t] of [[a,pl.at],[b,pl.bt]]){const y=f(x);if(isFinite(y))s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(Math.max(y0,Math.min(y1,y)))}" class="dv"/>`;
+    s+=`<text x="${X(x)}" y="${Math.min(H-4,Y(0)+16)}" font-size="12" text-anchor="middle" class="ti">${esc(sup(t??(+x.toFixed(2))))}</text>`}
+  if(pl.lab){s+=`<circle cx="${X(pl.mx)}" cy="${Y(pl.my)}" r="5.5" class="pm"/><text x="${X(pl.mx)+8}" y="${Y(pl.my)-8}" font-size="13" font-weight="700" class="pm">${pl.lab}</text>`}
+  if(pl.area){const xm=(a+b)/2;s+=`<text x="${X(xm)}" y="${(Y(0)+Y(Math.max(0,f(xm))))/2+5}" font-size="15" font-weight="700" text-anchor="middle" class="ti">S</text>`}
+  return s+'</svg>';
+}
+
+function newProblem(){S.p=generate(S.ti);S.done=false;S.showSol=false;S.choice=null;render()}
+function record(ok){
+  S.done=true;
+  if(S.mode==='topic'){stats[S.ti].n++;if(ok)stats[S.ti].c++;save();S.ses.n++;if(ok)S.ses.c++}
+  else{S.test.res[S.test.idx]=ok}
+  if(!ok)S.showSol=true;
+  render();
+}
+function choose(i){if(S.done)return;S.choice=i;record(i===S.p.ci)}
+function submitOpen(){if(S.done)return;const el=$('inp');const raw=el.value.trim().replace(/[−–]/g,'-').replace(',','.');if(raw===''){el.focus();return}
+  S.choice=raw;record(Number(raw)===S.p.ans)}
+function reveal(){if(!S.done){S.choice=null;record(false)}else{S.showSol=!S.showSol;render()}}
+function next(){if(S.mode==='topic')return newProblem();S.test.idx++;if(S.test.idx>=16){S.test.finished=true;render();return}
+  S.ti=S.test.idx;S.p=S.test.list[S.test.idx];S.done=false;S.showSol=false;S.choice=null;render()}
+function startTest(){S.mode='test';S.test={list:TOPICS.map((_,i)=>generate(i)),idx:0,res:Array(16).fill(null),finished:false};S.ti=0;S.p=S.test.list[0];S.done=false;S.showSol=false;S.choice=null;render()}
+function setTopic(i){S.mode='topic';S.ti=i;try{localStorage.setItem('calc-final-topic',i)}catch(e){}newProblem()}
+
+function renderBoard(){
+  $('board').innerHTML=TOPICS.map((t,i)=>{
+    let pct=0,lab='—';
+    if(S.mode==='topic'){const s=stats[i];if(s.n){pct=Math.round(100*s.c/s.n);lab=`${s.c}/${s.n}`}}
+    else{const r=S.test.res[i];lab=r===null?'—':r?'✓':'✗';pct=r?100:0}
+    const cur=(S.mode==='topic'&&i===S.ti)||(S.mode==='test'&&!S.test.finished&&i===S.test.idx);
+    return `<button class="cell" title="${esc(t[1])}" aria-label="თემა ${t[0]}: ${esc(t[1])}" aria-current="${cur}" data-i="${i}" ${S.mode==='test'?'disabled':''}><span class="fill" style="height:${pct}%"></span><span class="r">${t[0]}</span><span class="p">${lab}</span></button>`}).join('');
+  $('mTopic').setAttribute('aria-pressed',S.mode==='topic');$('mTest').setAttribute('aria-pressed',S.mode==='test');
+  if(S.mode==='topic'){const pct=S.ses.n?Math.round(100*S.ses.c/S.ses.n):0;$('score').innerHTML=`ამ სესიაში სწორი<b>${S.ses.c} / ${S.ses.n}</b>${S.ses.n?pct+'%':''}`}
+  else{const c=S.test.res.filter(r=>r).length,n=S.test.res.filter(r=>r!==null).length;$('score').innerHTML=`ტესტი: სწორი<b>${c} / ${n}</b>16 ამოცანიდან`}
+}
+
+function render(){
+  renderBoard();
+  const card=$('card');
+  if(S.mode==='test'&&S.test.finished){
+    const c=S.test.res.filter(r=>r).length;
+    card.innerHTML=`<div class="res"><h2>ტესტის შედეგი</h2><div class="big">${c} / 16</div>
+     <ul class="rl">${TOPICS.map((t,i)=>`<li><span class="m ${S.test.res[i]?'ok':'bad'}">${S.test.res[i]?'✓':'✗'}</span><span class="n">${t[0]}</span><span>${esc(t[1])}</span></li>`).join('')}</ul>
+     <div class="acts"><button class="btn" id="again">ახალი ტესტი</button><button class="btn ghost" id="toTopics">თემების მიხედვით ვარჯიში</button></div></div>`;
+    $('again').onclick=startTest;$('toTopics').onclick=()=>{const w=S.test.res.findIndex(r=>!r);setTopic(w>=0?w:0)};
+    return;
+  }
+  const p=S.p,t=TOPICS[S.ti];
+  let h=`<div class="tag"><span>თემა <b>${t[0]}</b> · ${esc(t[1])}</span><span>${S.mode==='test'?`ამოცანა ${S.test.idx+1} / 16`:''}</span></div><p class="stmt">${p.stmt}</p>`;
+  if(p.type==='mc'){
+    h+=`<div class="opts${p.long?' long':''}">`+p.opts.map((o,i)=>{let cl='';if(S.done){if(i===p.ci)cl='ok';else if(i===S.choice)cl='bad'}
+      return `<button class="opt ${cl}" data-o="${i}" ${S.done?'disabled':''}><span class="k">${LET[i]}</span><span>$${o.t}$</span></button>`}).join('')+`</div>`;
+  }else{
+    const cl=S.done?(S.choice!==null&&Number(S.choice)===p.ans?'ok':'bad'):'';
+    h+=`<form class="open" id="of"><label for="inp">პასუხი:</label><input id="inp" class="${cl}" inputmode="numeric" autocomplete="off" placeholder="რიცხვი" ${S.done?'disabled':''} value="${S.choice!==null&&S.done?esc(S.choice):''}"><button type="button" class="btn ghost pm-btn" id="neg" aria-label="ნიშნის შეცვლა (უარყოფითი რიცხვი)" ${S.done?'disabled':''}>±</button><button class="btn" ${S.done?'disabled':''}>შემოწმება</button>${S.done?'':'<span class="hint">უარყოფითი რიცხვისთვის დააჭირეთ ± ღილაკს.</span>'}</form>`;
+  }
+  let fb='',fc='';
+  if(S.done){const ok=p.type==='mc'?S.choice===p.ci:(S.choice!==null&&Number(S.choice)===p.ans);
+    const right=p.type==='mc'?`${LET[p.ci]}) $${p.opts[p.ci].t}$`:`$${p.ans}$`;
+    if(ok){fb='სწორია!';fc='ok'}else if(S.choice===null){fb=`სწორი პასუხი: ${right}`;fc='bad'}else{fb=`არასწორია. სწორი პასუხი: ${right}`;fc='bad'}}
+  h+=`<div class="fb ${fc}">${fb}</div>`;
+  h+=`<div class="acts"><button class="btn ghost" id="solb">${S.showSol?'ამოხსნის დამალვა':'ამოხსნის ნახვა'}</button><button class="btn" id="nxt" ${S.mode==='test'&&!S.done?'disabled':''}>${S.mode==='test'&&S.test.idx===15?'შედეგის ნახვა':'შემდეგი ამოცანა'} →</button></div>`;
+  if(S.showSol){const right=p.type==='mc'?`${LET[p.ci]}) $${p.opts[p.ci].t}$`:`$${p.ans}$`;
+    h+=`<div class="sol"><h2>ამოხსნა</h2><div>${p.sol.replace(/\$([^$]{70,})\$/g,'\\[$1\\]')}</div>${p.plot?`<div class="plot">${plotSVG(p.plot)}${p.plot.cap?`<div class="cap">$${p.plot.cap}$</div>`:''}</div>`:''}<div class="ans">პასუხი: ${right}</div></div>`}
+  card.innerHTML=h;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.o));
+  const of=$('of');if(of){of.onsubmit=e=>{e.preventDefault();submitOpen()};const ng=$('neg');if(ng)ng.onclick=()=>{const el=$('inp');let v=el.value.trim().replace(/[−–]/g,'-');el.value=v.startsWith('-')?v.slice(1):'-'+v;el.focus()};if(!S.done)setTimeout(()=>{try{$('inp').focus({preventScroll:true})}catch(e){}},0)}
+  $('solb').onclick=reveal;$('nxt').onclick=next;
+  typeset(card);
+}
+
+$('board').addEventListener('click',e=>{const b=e.target.closest('.cell');if(b&&S.mode==='topic')setTopic(+b.dataset.i)});
+$('mTopic').onclick=()=>{if(S.mode!=='topic')setTopic(S.ti<16?S.ti:0)};
+$('mTest').onclick=()=>{if(S.mode!=='test'||S.test.finished)startTest()};
+let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='დარწმუნებული ხართ? დააჭირეთ კიდევ ერთხელ';setTimeout(()=>{armed=false;$('reset').textContent='პროგრესის განულება'},4000);return}
+  stats=TOPICS.map(()=>({c:0,n:0}));save();S.ses={c:0,n:0};armed=false;$('reset').textContent='პროგრესის განულება';render()};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.key!=='Enter')return;
+  if(!S.done&&S.p&&S.p.type==='mc'&&/^[1-4]$/.test(e.key))choose(+e.key-1);
+  else if(e.key==='Enter'&&S.done&&!(S.mode==='test'&&S.test.finished)){e.preventDefault();next()}});
+newProblem();
+}
+</script>
 </body>
 </html>
