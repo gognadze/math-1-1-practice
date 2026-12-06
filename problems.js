@@ -975,7 +975,8 @@
     let ymin = 0, ymax = 0;
     for (let i = 0; i <= 60; i++) { const y = f(a + ((b - a) * i) / 60); ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); }
     const h = ymax - ymin || 1;
-    const tick = (x) => [x, String(x).replace('-', '−')];
+    // თუ წირი ღერძს სწორედ ამ წერტილში კვეთს, წარწერას ოდნავ შიგნით ვწევთ, რომ წირმა არ გადაფაროს
+    const tick = (x) => [x, String(x).replace('-', '−'), Math.abs(f(x)) < 1e-9 ? (x < 0 ? 11 : -11) : 0];
     prob.plot = {
       xmin: lo - 0.22 * w, xmax: hi + 0.28 * w, ymin: ymin - 0.12 * h, ymax: ymax + 0.22 * h, f, a, b,
       vlines: [a, b].filter((x) => Math.abs(f(x)) > 1e-9), ticks: [a, b].filter((x) => x !== 0).map(tick),
@@ -1130,7 +1131,7 @@
     ['IX', 'ნამრავლის წარმოებული', t9],
     ['X', 'შეფარდების წარმოებული', t10],
     ['XI', 'რთული ფუნქციის წარმოებული', t11],
-    ['XII', 'უდიდესი და უმცირესი მნიშვნელობა', t12],
+    ['XII', 'ფუნქციის უდიდესი და უმცირესი მნიშვნელობა', t12],
     ['XIII', 'განუსაზღვრელი ინტეგრალი', t13],
     ['XIV', 'განსაზღვრული ინტეგრალი', t14],
     ['XV', 'ფიგურის ფართობი', t15],

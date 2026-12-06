@@ -42,8 +42,8 @@
     s += `<g clip-path="url(#${id})"><polyline points="${pts(o.f, o.xmin, o.xmax, 200).join(' ')}" class="curve"/>`;
     if (o.g) s += `<polyline points="${pts(o.g, o.xmin, o.xmax, 200).join(' ')}" class="curve curve2"/>`;
     s += '</g>';
-    for (const [x, t] of o.ticks || []) {
-      s += `<line x1="${sx(x)}" y1="${y0 - 3}" x2="${sx(x)}" y2="${y0 + 3}" class="ax"/><text x="${sx(x)}" y="${y0 + 15}" text-anchor="middle" class="lbl small">${t}</text>`;
+    for (const [x, t, dx = 0] of o.ticks || []) {
+      s += `<line x1="${sx(x)}" y1="${y0 - 3}" x2="${sx(x)}" y2="${y0 + 3}" class="ax"/><text x="${sx(x) + dx}" y="${y0 + 15}" text-anchor="middle" class="lbl small">${t}</text>`;
     }
     for (const [x, y, t, cls] of o.labels || []) s += `<text x="${sx(x)}" y="${sy(y)}" class="lbl ${cls || ''}">${t}</text>`;
     return s + '</svg>';

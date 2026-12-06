@@ -58,12 +58,6 @@
     const el = document.createElement('section');
     el.className = 'card';
     el.innerHTML = `<div class="qhead">${num ? `<span class="qnum">${num}</span>` : ''}<div class="q">${big(p.q)}</div></div>`;
-    if (p.plot && THEORY && THEORY.plot) {
-      const fig = document.createElement('div');
-      fig.className = 'qplot';
-      fig.innerHTML = THEORY.plot(p.plot);
-      el.appendChild(fig);
-    }
     const state = { choice: null, value: '', done: false };
     let choiceBtns = [], input = null, hint = null;
 
@@ -171,7 +165,9 @@
       if (ok) verdict = '<div class="verdict ok">✓ სწორია!</div>';
       else if (!answered()) verdict = `<div class="verdict bad">პასუხი არ არის გაცემული. სწორი პასუხი: $${shown}$</div>`;
       else verdict = `<div class="verdict bad">✗ არასწორია. სწორი პასუხი: $${shown}$</div>`;
-      fb.innerHTML = big(verdict) + `<div class="sol-title">ამოხსნა:</div><div class="sol">${big(p.sol)}</div>`;
+      // XV თემის ნახაზი (გრაფიკი დაშტრიხული ფართობით) ჩანს მხოლოდ ამოხსნაში
+      const fig = p.plot && THEORY && THEORY.plot ? `<div class="qplot">${THEORY.plot(p.plot)}</div>` : '';
+      fb.innerHTML = big(verdict) + `<div class="sol-title">ამოხსნა:</div>${fig}<div class="sol">${big(p.sol)}</div>`;
       el.appendChild(fb);
       tex(fb);
       if (onAnswer) onAnswer(ok);
