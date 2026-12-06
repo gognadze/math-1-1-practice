@@ -969,19 +969,32 @@
   }
 
   // ───────────────────────── XV. ფიგურის ფართობი ─────────────────────────
+  // ამოცანას ერთვის ნახაზის პარამეტრები (გრაფიკი დაშტრიხული ფართობით), იხ. theory.js plot()
+  function withPlot(prob, f, a, b) {
+    const lo = Math.min(a, 0), hi = Math.max(b, 0), w = hi - lo || 1;
+    let ymin = 0, ymax = 0;
+    for (let i = 0; i <= 60; i++) { const y = f(a + ((b - a) * i) / 60); ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); }
+    const h = ymax - ymin || 1;
+    const tick = (x) => [x, String(x).replace('-', '−')];
+    prob.plot = {
+      xmin: lo - 0.22 * w, xmax: hi + 0.28 * w, ymin: ymin - 0.12 * h, ymax: ymax + 0.22 * h, f, a, b,
+      vlines: [a, b].filter((x) => Math.abs(f(x)) > 1e-9), ticks: [a, b].filter((x) => x !== 0).map(tick),
+    };
+    return prob;
+  }
   function t15(o = {}) {
     const kind = o.kind || pick(['kx2', 'kx2', 'kx', 'x2c', 'lin', 'cap', 'cap', 'const']);
     const lines = (p, q) => (p === 0 && (o.single ?? Math.random() < 0.6)
       ? L`და $x=${q}$ წრფით`
       : L`და $x=${p}$, $x=${q}$ წრფეებით`);
     const fixed = o.q !== undefined;
-    let curve, fx, p, q, ans, cands, steps, txt;
+    let curve, fx, fn, p, q, ans, cands, steps, txt;
     switch (kind) {
       case 'kx2': {
         let k = o.k;
         if (fixed) { p = o.p; q = o.q; }
         else do { k = R(1, 3); p = R(0, 2); q = p + R(1, 4); } while ((k * (q ** 3 - p ** 3)) % 3);
-        fx = poly([[k, 'x^{2}']]);
+        fx = poly([[k, 'x^{2}']]); fn = (x) => k * x * x;
         curve = L`$y=${fx}$ პარაბოლით`;
         ans = (k * (q ** 3 - p ** 3)) / 3; cands = [k * (q ** 3 - p ** 3), (k * (q * q - p * p)) / 2, k * q * q];
         steps = nlSteps((k === 1 ? '' : k) + L`\frac{x^3}{3}`, (x) => L`\frac{${k === 1 ? '' : k + L`\cdot `}${x}^3}{3}`, (x) => (k * x ** 3) / 3, p, q); break;
@@ -990,14 +1003,14 @@
         const k = o.k ?? R(1, 6); p = 0;
         if (fixed) q = o.q;
         else do { q = R(2, 6); } while ((k * q * q) % 2);
-        fx = poly([[k, 'x']]);
+        fx = poly([[k, 'x']]); fn = (x) => k * x;
         curve = L`$y=${fx}$ წრფით`;
         ans = (k * q * q) / 2; cands = [k * q * q, k * q, q * q];
         steps = nlSteps((k === 1 ? '' : k) + L`\frac{x^2}{2}`, (x) => L`\frac{${k === 1 ? '' : k + L`\cdot `}${x}^2}{2}`, (x) => (k * x * x) / 2, p, q); break;
       }
       case 'x2c': {
         const c = o.c ?? R(1, 5); p = 0; q = o.q ?? pick([3, 3, 6]);
-        fx = `x^{2}+${c}`;
+        fx = `x^{2}+${c}`; fn = (x) => x * x + c;
         curve = L`$y=${fx}$ პარაბოლით`;
         ans = q ** 3 / 3 + c * q; cands = [q ** 3 + c * q, q ** 3 / 3, q * q + c];
         steps = nlSteps(L`\frac{x^3}{3}+${c}x`, (x) => L`\frac{${x}^3}{3}+${c}\cdot ${x}`, (x) => x ** 3 / 3 + c * x, p, q); break;
@@ -1006,7 +1019,7 @@
         const m = o.m ?? R(1, 4), c = o.c ?? R(1, 5);
         if (fixed) { p = o.p; q = o.q; }
         else do { p = R(0, 2); q = p + R(1, 3); } while ((m * (q * q - p * p)) % 2);
-        fx = lin(m, c);
+        fx = lin(m, c); fn = (x) => m * x + c;
         curve = L`$y=${fx}$ წრფით`;
         ans = (m * (q * q - p * p)) / 2 + c * (q - p); cands = [m * (q * q - p * p) + c * (q - p), (m * q * q) / 2 + c * q, m * q + c];
         steps = nlSteps((m === 1 ? '' : m) + L`\frac{x^2}{2}+${c}x`, (x) => L`\frac{${m === 1 ? '' : m + L`\cdot `}${x}^2}{2}+${c}\cdot ${x}`, (x) => (m * x * x) / 2 + c * x, p, q); break;
@@ -1019,18 +1032,18 @@
         ans = (4 * k * r ** 3) / 3;
         txt = L`$y=${c}-${kx}$ პარაბოლით და $Ox$ ღერძით შემოსაზღვრული ფიგურის ფართობი ტოლია:`;
         cands = [ans / 2, 2 * c * r, 4 * k * r ** 3, ans + c];
-        return mcNum(txt, ans, cands, S(
+        return withPlot(mcNum(txt, ans, cands, S(
           L`ვიპოვოთ პარაბოლის $Ox$ ღერძთან გადაკვეთის წერტილები: $${c}-${kx}=0$ $\Rightarrow$ $x^2=${r * r}$ $\Rightarrow$ $x=\pm${r}$.`,
           L`$[-${r};${r}]$ შუალედზე პარაბოლა $Ox$ ღერძის ზემოთაა, ამიტომ $S=\displaystyle\int_{-${r}}^{${r}}(${c}-${kx})\,dx$.`,
           L`ფუნქცია ლუწია, ამიტომ $S=2\displaystyle\int_{0}^{${r}}(${c}-${kx})\,dx$; პირველადი: $F(x)=${c}x-${poly([[k, L`\frac{x^3}{3}`]])}$.`,
           L`$F(${r})=${c}\cdot ${r}-\frac{${k === 1 ? '' : k + L`\cdot `}${r}^3}{3}=${c * r}-${rat((k * r ** 3) / 3)}=${rat(Fr)}$, $\ F(0)=0$.`,
           L`$S=2\cdot ${rat(Fr)}=${ans}$.`
-        ));
+        )), (x) => c - k * x * x, -r, r);
       }
       default: {
         const c = o.c ?? R(2, 9);
         if (fixed) { p = o.p; q = o.q; } else { p = R(0, 3); q = p + R(1, 4); }
-        fx = String(c);
+        fx = String(c); fn = () => c;
         curve = L`$y=${c}$ წრფით`;
         ans = c * (q - p); cands = [c, q - p, c * q, c + q - p];
         steps = nlSteps(`${c}x`, (x) => L`${c}\cdot ${x}`, (x) => c * x, p, q);
@@ -1038,11 +1051,11 @@
       }
     }
     txt = `${curve}, $Ox$ ღერძით ${lines(p, q)} შემოსაზღვრული ფიგურის ფართობი ტოლია:`;
-    return mcNum(txt, ans, cands, S(
+    return withPlot(mcNum(txt, ans, cands, S(
       L`$[${p};${q}]$ შუალედზე $f(x)=${fx}\ge 0$ (გრაფიკი $Ox$ ღერძის ზემოთაა), ამიტომ ფართობი ტოლია განსაზღვრული ინტეგრალის: $S=\displaystyle\int_{${p}}^{${q}}(${fx})\,dx$.`,
       ...steps,
       L`$S=${ans}$.`
-    ));
+    )), fn, p, q);
   }
 
   // ───────────────────────── XVI. კერძო წარმოებულები ─────────────────────────

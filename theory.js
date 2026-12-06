@@ -280,5 +280,5 @@
     XIII: 'inttable', XIV: 'definite', XV: 'area', XVI: 'partial',
   };
 
-  global.MathTheory = { SECTIONS, FOR_TOPIC };
+  global.MathTheory = { SECTIONS, FOR_TOPIC, plot };
 })(typeof window !== 'undefined' ? window : globalThis);
